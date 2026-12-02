@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="'Space Grotesk', Arial, sans-serif">
+  <!-- Cover for "Buyer & Stock Monitoring Workbook" (illustration, simulated data) -->
+  <rect width="800" height="500" fill="#FF8FC7"/>
+  <!-- pixel blocks -->
+  <g fill="#191A23">
+    <rect x="24" y="24" width="16" height="16"/><rect x="40" y="40" width="16" height="16"/><rect x="24" y="56" width="16" height="16"/>
+    <rect x="744" y="428" width="16" height="16"/><rect x="760" y="444" width="16" height="16"/><rect x="728" y="460" width="16" height="16"/>
+  </g>
+  <!-- workbook window -->
+  <rect x="78" y="58" width="652" height="392" rx="6" fill="#191A23"/>
+  <rect x="70" y="50" width="652" height="392" rx="6" fill="#FFFFFF" stroke="#191A23" stroke-width="4"/>
+  <rect x="70" y="50" width="652" height="40" rx="6" fill="#F3F3F3" stroke="#191A23" stroke-width="4"/>
+  <circle cx="96" cy="70" r="6" fill="#FF8FC7" stroke="#191A23" stroke-width="2"/>
+  <circle cx="118" cy="70" r="6" fill="#FFFFFF" stroke="#191A23" stroke-width="2"/>
+  <text x="140" y="76" font-size="16" font-weight="700" fill="#191A23">KPI_Dashboard.xlsx</text>
+  <!-- KPI tiles -->
+  <g stroke="#191A23" stroke-width="3">
+    <rect x="96" y="110" width="186" height="96" rx="4" fill="#FF8FC7"/>
+    <rect x="304" y="110" width="186" height="96" rx="4" fill="#F3F3F3"/>
+    <rect x="512" y="110" width="186" height="96" rx="4" fill="#191A23"/>
+  </g>
+  <text x="112" y="138" font-size="14" font-weight="600" fill="#191A23">SELL-THROUGH</text>
+  <text x="112" y="186" font-size="40" font-weight="700" fill="#191A23">88%</text>
+  <text x="320" y="138" font-size="14" font-weight="600" fill="#191A23">UNSOLD &gt; 90 DAYS</text>
+  <text x="320" y="186" font-size="40" font-weight="700" fill="#191A23">42</text>
+  <text x="528" y="138" font-size="14" font-weight="600" fill="#FF8FC7">TOP 22 BUYERS</text>
+  <text x="528" y="186" font-size="40" font-weight="700" fill="#FFFFFF">64%</text>
+  <!-- bar chart: sell-through by branch -->
+  <rect x="96" y="226" width="394" height="196" rx="4" fill="#FFFFFF" stroke="#191A23" stroke-width="3"/>
+  <text x="112" y="252" font-size="13" font-weight="600" fill="#191A23">Sell-through by branch</text>
+  <g stroke="#191A23" stroke-width="2.5">
+    <rect x="124" y="296" width="40" height="110" fill="#FF8FC7"/>
+    <rect x="182" y="290" width="40" height="116" fill="#FF8FC7"/>
+    <rect x="240" y="300" width="40" height="106" fill="#FF8FC7"/>
+    <rect x="298" y="326" width="40" height="80" fill="#191A23"/>
+    <rect x="356" y="294" width="40" height="112" fill="#FF8FC7"/>
+    <rect x="414" y="304" width="40" height="102" fill="#FF8FC7"/>
+  </g>
+  <line x1="112" y1="406" x2="474" y2="406" stroke="#191A23" stroke-width="3"/>
+  <!-- segment table -->
+  <rect x="512" y="226" width="186" height="196" rx="4" fill="#F3F3F3" stroke="#191A23" stroke-width="3"/>
+  <text x="528" y="252" font-size="13" font-weight="600" fill="#191A23">Buyer segments</text>
+  <g font-size="13" fill="#191A23">
+    <rect x="528" y="266" width="12" height="12" fill="#191A23"/><text x="548" y="277">Champion</text>
+    <rect x="528" y="294" width="12" height="12" fill="#FF8FC7" stroke="#191A23" stroke-width="2"/><text x="548" y="305">Active</text>
+    <rect x="528" y="322" width="12" height="12" fill="#FFFFFF" stroke="#191A23" stroke-width="2"/><text x="548" y="333">At Risk</text>
+    <rect x="528" y="350" width="12" height="12" fill="#F3F3F3" stroke="#191A23" stroke-width="2"/><text x="548" y="361">Dormant</text>
+    <rect x="528" y="378" width="12" height="12" fill="#FFFFFF" stroke="#191A23" stroke-width="2" stroke-dasharray="3 2"/><text x="548" y="389">Never Bought</text>
+  </g>
+</svg>

@@ -62,6 +62,36 @@ export function getSkillCategories(_lang?: Language): TechSkillCategory[] {
 }
 
 export const PROJECTS_DATA: Project[] = [
+  // NEW PROJECT (added first)
+  {
+    id: "Buyer & Stock Monitoring Workbook",
+    title: "Buyer & Stock Monitoring Workbook (Used-Car Auction)",
+    subtitle: "Excel stock & buyer monitoring for a used-car auction scenario",
+    category: "Data Analysis",
+    tags: ["Excel", "Pivot Table", "INDEX/MATCH", "COUNTIFS", "PowerPoint", "Python (data simulation)"],
+    description: "An Excel workbook that monitors stock and buyers for a used-car auction scenario: data quality checks, stock aging, sell-through rate, and buyer RFM segmentation.",
+    fullStory: "Simulated dataset: 800 units, 1,682 auction lots, 240 buyers, 6 branches (generated with Python; clearly labeled as simulated data). Data quality: automatic flags for duplicate, missing and inconsistent records (92.9% of raw rows clean; issues cleaned and documented). Analysis: stock aging buckets, sell-through rate per branch/brand/grade, 42 units flagged as unsold >90 days, buyer segments (Champion, Active, At Risk, Dormant, Never Bought) with follow-up flags. Output: KPI dashboard sheet + 3 pivot tables + 5-slide recommendation deck.",
+    image: "projects/buyer-stock-workbook.svg",
+    metrics: [
+      { label: "Overall sell-through", value: "88%" },
+      { label: "Unsold > 90 days", value: "42 units" },
+      { label: "Top 22 buyers' share of sales value", value: "64%" }
+    ],
+    keyInsights: [
+      "Overall sell-through 88%",
+      "One branch lagging at 73%",
+      "Grade D–E units make up most slow-moving stock",
+      "22 top buyers account for 64% of sales value"
+    ],
+    toolsUsed: ["Excel", "Pivot Table", "INDEX/MATCH", "COUNTIFS", "PowerPoint", "Python (data simulation)"],
+    featured: true,
+    date: "Dec 2026",
+    dataNote: "Simulated data",
+    downloads: [
+      { label: "Download Workbook", href: "files/buyer-stock-monitoring-workbook.xlsx", icon: "download", download: true },
+      { label: "View Deck", href: "files/buyer-stock-recommendation-deck.pdf", icon: "slideshow" }
+    ]
+  },
   {
     id: "HR Recruitment Automation",
     title: "TalentFlow 360 - HR Recruitment Automation",

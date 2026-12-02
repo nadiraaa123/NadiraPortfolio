@@ -1,4 +1,4 @@
-export type ProjectCategory = All' | 'Data Analyst' | 'Data Analysis' | 'Data Science' | 'Data Engineering' | 'Web Dev' | 'UI/UX Design' | 'Business/System Analysis' | 'Business & System Analysis';
+export type ProjectCategory = 'All' | 'Data Analyst' | 'Data Analysis' | 'Data Science' | 'Data Engineering' | 'Web Dev' | 'UI/UX Design' | 'Business/System Analysis' | 'Business & System Analysis';
 
 export interface Metric {
   label: string;
@@ -22,6 +22,10 @@ export interface Project {
   githubUrl?: string;
   featured?: boolean;
   chartData?: { name: string; value: number; benchmark?: number }[];
+  // NEW (optional): only rendered when present
+  date?: string;
+  dataNote?: string;
+  downloads?: { label: string; href: string; icon?: string; download?: boolean }[];
 }
 
 export interface WorkExperience {

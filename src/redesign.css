@@ -1,0 +1,619 @@
+/* =====================================================================
+   REDESIGN LAYER — Positivus neo-brutalism x light pixel touches, pink
+   ---------------------------------------------------------------------
+   - Loaded AFTER src/index.css (see src/main.tsx).
+   - Purely additive: overrides only. Nothing here removes markup.
+   - Tailwind v4 puts its utilities in a cascade layer, so these
+     unlayered rules win without !important.
+   - No rule here sets opacity:0 — content stays visible if JS fails.
+   ===================================================================== */
+
+/* ---------- 1. Palette & tokens ---------- */
+:root {
+  --pv-pink: #FF8FC7;
+  --pv-pink-soft: #FFE1F0;
+  --pv-ink: #191A23;
+  --pv-grey: #F3F3F3;
+  --pv-white: #FFFFFF;
+
+  --pv-bg: var(--pv-white);
+  --pv-surface: var(--pv-white);
+  --pv-surface-alt: var(--pv-grey);
+  --pv-line: var(--pv-ink);          /* outlines + hard shadows */
+  --pv-text: var(--pv-ink);
+  --pv-text-muted: #3F4150;          /* 10.4:1 on white */
+
+  --pv-radius: 4px;
+  --pv-radius-lg: 6px;
+  --pv-shadow: 0 5px 0 var(--pv-line);
+  --pv-shadow-hover: 0 9px 0 var(--pv-line);
+
+  --pv-sans: "Space Grotesk", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pv-pixel: "VT323", "Courier New", monospace;
+}
+
+/* Dark mode keeps working: ink background, pink outlines/shadows */
+.dark {
+  --pv-bg: #191A23;
+  --pv-surface: #22232E;
+  --pv-surface-alt: #2A2B38;
+  --pv-line: #FF8FC7;
+  --pv-text: #F3F3F3;
+  --pv-text-muted: #C9CAD6;
+}
+
+/* ---------- 2. Base ---------- */
+body,
+.dark body,
+#root > div {
+  background: var(--pv-bg);
+  color: var(--pv-text);
+  font-family: var(--pv-sans);
+}
+
+h1, h2, h3, h4,
+.font-serif,
+.font-serif-heading {
+  font-family: var(--pv-sans);
+  letter-spacing: -0.02em;
+}
+
+::selection { background: var(--pv-pink); color: var(--pv-ink); }
+::-webkit-scrollbar-track { background: var(--pv-bg); }
+::-webkit-scrollbar-thumb { background: var(--pv-ink); border-radius: 0; border: 2px solid var(--pv-bg); }
+.dark ::-webkit-scrollbar-thumb { background: var(--pv-pink); }
+
+/* Square-ish corners everywhere inside the page (pixel touch) */
+:is(main, footer, header) :is([class*="rounded-[2"], [class*="rounded-[3"], [class*="rounded-[4"], .rounded-3xl, .rounded-2xl) {
+  border-radius: var(--pv-radius-lg);
+}
+:is(main, footer, header) :is(.rounded-xl, .rounded-lg, .rounded-md) { border-radius: var(--pv-radius); }
+:is(main, footer, header) :is(a, button, span).rounded-full { border-radius: var(--pv-radius); }
+
+/* ---------- 3. Buttons ---------- */
+/* Primary (was white text on rose) -> pink + ink text, outline, hard shadow */
+:is(header, main, footer) :is(a, button)[class*="bg-[#a73453]"],
+.pv-btn-primary {
+  background: var(--pv-pink);
+  color: var(--pv-ink);
+  border: 2px solid var(--pv-ink);
+  box-shadow: 0 4px 0 var(--pv-ink);
+  translate: none;
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+:is(header, main, footer) :is(a, button)[class*="bg-[#a73453]"]:hover,
+.pv-btn-primary:hover {
+  background: var(--pv-pink);
+  color: var(--pv-ink);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--pv-ink);
+}
+:is(header, main, footer) :is(a, button)[class*="bg-[#a73453]"]:active,
+.pv-btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--pv-ink); }
+
+/* Secondary outlined buttons (rose outline) -> white + ink outline */
+:is(header, main) :is(a, button)[class*="border-[#a73453]"],
+.pv-btn-secondary {
+  background: var(--pv-white);
+  color: var(--pv-ink);
+  border: 2px solid var(--pv-ink);
+  box-shadow: 0 4px 0 var(--pv-ink);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+:is(header, main) :is(a, button)[class*="border-[#a73453]"]:hover,
+.pv-btn-secondary:hover {
+  background: var(--pv-grey);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--pv-ink);
+}
+.dark :is(header, main) :is(a, button)[class*="border-[#a73453]"],
+.dark .pv-btn-secondary { background: var(--pv-surface); color: var(--pv-text); border-color: var(--pv-pink); box-shadow: 0 4px 0 var(--pv-pink); }
+
+/* Keyboard focus: thick, visible */
+:is(a, button):focus-visible {
+  outline: 3px solid var(--pv-ink);
+  outline-offset: 3px;
+}
+.dark :is(a, button):focus-visible { outline-color: var(--pv-pink); }
+
+/* ---------- 4. Navbar ---------- */
+header.fixed {
+  background: var(--pv-bg);
+  border-bottom: 2px solid var(--pv-line);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+header.fixed > div > button:first-child > span {
+  font-family: var(--pv-pixel);
+  font-size: 1.9rem;
+  letter-spacing: 0;
+  color: var(--pv-text);
+  line-height: 1;
+}
+header.fixed > div > button:first-child > span::before {
+  content: "";
+  display: inline-block;
+  width: .55em; height: .55em;
+  margin-right: .35em;
+  background: var(--pv-pink);
+  border: 2px solid var(--pv-line);
+  vertical-align: .05em;
+}
+header nav button { color: var(--pv-text); }
+header nav button[class*="font-bold"] > span.absolute {
+  height: 4px; border-radius: 0; background: var(--pv-pink); bottom: -2px;
+}
+header .md\:hidden.bg-\[\#fff7f9\],
+header [class*="md:hidden"][class*="border-b"] {
+  background: var(--pv-bg);
+  border-bottom: 2px solid var(--pv-line);
+}
+
+/* ---------- 5. Hero (#home) ---------- */
+/* Blurred ambient blobs clash with flat brutalism: hidden visually (markup kept) */
+#home > .absolute.inset-0.pointer-events-none { display: none; }
+
+/* CSS-only pixel-block decorations */
+#home::before,
+#home::after {
+  content: "";
+  position: absolute;
+  width: 14px; height: 14px;
+  pointer-events: none;
+  z-index: 0;
+}
+#home::before {
+  top: 16%; left: 3%;
+  background: var(--pv-pink);
+  box-shadow: 14px 0 0 var(--pv-line), 0 14px 0 var(--pv-line), 28px 28px 0 var(--pv-pink), 42px 14px 0 var(--pv-pink);
+}
+#home::after {
+  bottom: 10%; right: 4%;
+  background: var(--pv-line);
+  box-shadow: -14px 0 0 var(--pv-pink), 0 -14px 0 var(--pv-pink), -28px -28px 0 var(--pv-line), -42px -14px 0 var(--pv-pink);
+}
+
+/* Availability badge -> pixel label */
+#home .inline-flex.rounded-full.mb-5 {
+  background: var(--pv-ink);
+  border: 2px solid var(--pv-ink);
+  border-radius: var(--pv-radius);
+  padding: 4px 10px;
+}
+#home .inline-flex.rounded-full.mb-5 > span:last-child {
+  font-family: var(--pv-pixel);
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--pv-pink);
+}
+#home .inline-flex.rounded-full.mb-5 > span:first-child { background: var(--pv-pink); border-radius: 0; }
+.dark #home .inline-flex.rounded-full.mb-5 { border-color: var(--pv-pink); }
+
+/* Name: bold sans, middle name on a pink highlight block */
+#home h1 { color: var(--pv-text); font-weight: 700; letter-spacing: -0.035em; line-height: 1.12; }
+#home h1 > span {
+  color: var(--pv-ink);
+  font-style: normal;
+  font-weight: 700;
+  background: var(--pv-pink);
+  padding: 0 .18em;
+  border-radius: var(--pv-radius);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+#home h2 { color: var(--pv-text); }
+#home h2 + p { color: var(--pv-text-muted); }
+
+/* "Connect:" label + social icons as square tiles */
+#home .flex.items-center.gap-3.mb-8 > span:first-child {
+  font-family: var(--pv-pixel);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--pv-text);
+}
+#home .flex.items-center.gap-3.mb-8 > a {
+  border: 2px solid var(--pv-ink);
+  box-shadow: 0 3px 0 var(--pv-ink);
+  background: var(--pv-white);
+  transition: transform .15s ease, box-shadow .15s ease;
+  scale: 1;
+}
+#home .flex.items-center.gap-3.mb-8 > a:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--pv-ink); }
+.dark #home .flex.items-center.gap-3.mb-8 > a { border-color: var(--pv-pink); box-shadow: 0 3px 0 var(--pv-pink); }
+
+/* Portrait frame: square pink card with outline + hard shadow */
+.choppy-crop-frame {
+  border-radius: var(--pv-radius-lg);
+  filter: none;
+}
+.choppy-crop-frame:hover { transform: translate(-2px, -2px); filter: none; }
+.sticker-outline,
+.dark .sticker-outline {
+  border: 2px solid var(--pv-line);
+  box-shadow: 8px 8px 0 var(--pv-line);
+}
+#home .choppy-crop-frame { background: var(--pv-pink); }
+#home .choppy-crop-frame > .absolute.inset-0 { display: none; }
+
+/* Floating tags + flower stickers -> pixel chips */
+#home .absolute.backdrop-blur-md {
+  background: var(--pv-white);
+  border: 2px solid var(--pv-ink);
+  border-radius: var(--pv-radius);
+  box-shadow: 3px 3px 0 var(--pv-ink);
+  backdrop-filter: none;
+}
+#home .absolute.backdrop-blur-md > span:last-child {
+  font-family: var(--pv-pixel);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--pv-ink);
+}
+#home .absolute.z-20 > .rounded-full {
+  border-radius: var(--pv-radius);
+  border: 2px solid var(--pv-ink);
+  box-shadow: 2px 2px 0 var(--pv-ink);
+  rotate: 0deg;
+}
+
+/* New hero CV button gets the secondary style via .pv-btn-secondary */
+#home .pv-hero-cv { border-radius: var(--pv-radius); }
+
+/* ---------- 6. Section header pattern ---------- */
+main { counter-reset: pvsec; }
+
+/* Small subtitle label -> pixel tag with section number */
+main section:not(#home):not(#contact) span.uppercase.tracking-widest.block {
+  display: block;
+  width: fit-content;
+  font-family: var(--pv-pixel);
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: .05em;
+  line-height: 1.2;
+  color: var(--pv-pink);
+  background: var(--pv-ink);
+  padding: 2px 10px;
+  border-radius: var(--pv-radius);
+}
+main section:not(#home):not(#contact) span.uppercase.tracking-widest.block::before {
+  counter-increment: pvsec;
+  content: counter(pvsec, decimal-leading-zero) " / ";
+  color: var(--pv-white);
+}
+.dark main section:not(#home):not(#contact) span.uppercase.tracking-widest.block {
+  background: var(--pv-pink);
+  color: var(--pv-ink);
+}
+.dark main section:not(#home):not(#contact) span.uppercase.tracking-widest.block::before { color: var(--pv-ink); }
+
+/* Section title -> text on a pink rectangle */
+main section:not(#home):not(#contact) h2 {
+  display: inline;
+  color: var(--pv-ink);
+  background: var(--pv-pink);
+  padding: .04em .28em;
+  border-radius: var(--pv-radius);
+  font-weight: 700;
+  line-height: 1.45;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Header blocks: left aligned; description beside the title on desktop */
+main section:not(#home):not(#contact) div:has(> span.tracking-widest + h2) {
+  text-align: left;
+  margin-left: 0;
+  max-width: none;
+}
+@media (min-width: 900px) {
+  main section:not(#home):not(#contact):not(#about) div:has(> span.tracking-widest + h2 + p) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 40px;
+    row-gap: 14px;
+    align-items: center;
+  }
+  main section:not(#home):not(#contact):not(#about) div:has(> span.tracking-widest + h2 + p) > span { grid-column: 1 / -1; justify-self: start; }
+  main section:not(#home):not(#contact):not(#about) div:has(> span.tracking-widest + h2 + p) > h2 { justify-self: start; margin: 0; }
+  main section:not(#home):not(#contact):not(#about) div:has(> span.tracking-widest + h2 + p) > p { margin: 0; max-width: 520px; }
+}
+main section:not(#home):not(#contact) div:has(> span.tracking-widest + h2) > h2 + p { margin-top: 18px; color: var(--pv-text-muted); }
+main section:not(#home):not(#contact) div:has(> span.tracking-widest + h2) > span { margin-bottom: 14px; }
+
+/* Plain section backgrounds + generous spacing */
+main > section:not(#home):not(#contact) {
+  background: var(--pv-bg);
+  border-top: 0;
+  padding-top: clamp(64px, 9vw, 112px);
+  padding-bottom: clamp(64px, 9vw, 112px);
+}
+main h3 { color: var(--pv-text); }
+
+/* ---------- 7. Cards (shared) ---------- */
+#about .grid.sm\:grid-cols-2 > div,
+#tools .grid.lg\:grid-cols-3 > div,
+#projects .grid.lg\:grid-cols-3 > div,
+#work [class*="rounded-[28px]"],
+#education [class*="rounded-[32px]"],
+#certificates .grid.md\:grid-cols-2 > div,
+#organizations .grid.lg\:grid-cols-3 > div {
+  background: var(--pv-surface);
+  border: 2px solid var(--pv-line);
+  border-radius: var(--pv-radius-lg);
+  box-shadow: var(--pv-shadow);
+  translate: none;                 /* cancel Tailwind hover:-translate-y-* */
+  transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+/* CSS-only hover fallback (used when Motion is not running) */
+html:not(.pv-motion) :is(
+  #about .grid.sm\:grid-cols-2 > div,
+  #tools .grid.lg\:grid-cols-3 > div,
+  #projects .grid.lg\:grid-cols-3 > div,
+  #work [class*="rounded-[28px]"],
+  #certificates .grid.md\:grid-cols-2 > div,
+  #organizations .grid.lg\:grid-cols-3 > div
+):hover {
+  transform: translateY(-4px);
+  box-shadow: var(--pv-shadow-hover);
+}
+@media (prefers-reduced-motion: reduce) {
+  html :is(
+    #about .grid.sm\:grid-cols-2 > div,
+    #tools .grid.lg\:grid-cols-3 > div,
+    #projects .grid.lg\:grid-cols-3 > div,
+    #work [class*="rounded-[28px]"],
+    #certificates .grid.md\:grid-cols-2 > div,
+    #organizations .grid.lg\:grid-cols-3 > div
+  ):hover { transform: none; }
+}
+
+/* Inner chips/tags: flat outlined */
+main section:not(#home):not(#contact) .grid span[class*="px-2.5"][class*="rounded-md"],
+main section:not(#home):not(#contact) .grid span[class*="px-2.5"][class*="rounded-full"] {
+  background: var(--pv-grey);
+  border: 1.5px solid var(--pv-ink);
+  border-radius: 2px;
+  color: var(--pv-ink);
+}
+.dark main section:not(#home):not(#contact) .grid span[class*="px-2.5"] { background: var(--pv-surface-alt); border-color: var(--pv-pink); color: var(--pv-text); }
+
+/* ---------- 8. Section specifics ---------- */
+/* About */
+#about [class*="rounded-[32px]"]:has(> img),
+#about .relative > div:has(> img) {
+  border: 2px solid var(--pv-line);
+  box-shadow: 8px 8px 0 var(--pv-line);
+}
+#about [class*="bg-[#6c49b3]"] {
+  background: var(--pv-pink);
+  color: var(--pv-ink);
+  border: 2px solid var(--pv-ink);
+  box-shadow: 4px 4px 0 var(--pv-ink);
+  rotate: 0deg;
+}
+#about [class*="bg-[#6c49b3]"] * { color: var(--pv-ink); }
+#about .grid.sm\:grid-cols-2 > div { background: var(--pv-surface-alt); }
+
+/* Tools: alternate pink / grey / dark cards */
+#tools .grid.lg\:grid-cols-3 > div:nth-child(3n+1) { background: var(--pv-pink); }
+#tools .grid.lg\:grid-cols-3 > div:nth-child(3n+1) :is(h3, p, span:not(.material-symbols-outlined)) { color: var(--pv-ink); }
+#tools .grid.lg\:grid-cols-3 > div:nth-child(3n+2) { background: var(--pv-surface-alt); }
+#tools .grid.lg\:grid-cols-3 > div:nth-child(3n) { background: var(--pv-ink); border-color: var(--pv-ink); }
+#tools .grid.lg\:grid-cols-3 > div:nth-child(3n) :is(h3, p) { color: var(--pv-white); }
+#tools .grid.lg\:grid-cols-3 > div:nth-child(3n) span[class*="px-"] {
+  background: transparent; color: var(--pv-white); border: 1.5px solid var(--pv-pink); border-radius: 2px;
+}
+/* tool chips carry inline accent colours -> force readable ink/white */
+#tools .grid.lg\:grid-cols-3 > div span[class*="px-"] {
+  border-radius: 2px;
+  background: var(--pv-white) !important;
+  color: var(--pv-ink) !important;
+  border: 1.5px solid var(--pv-ink);
+}
+#tools .grid.lg\:grid-cols-3 > div:nth-child(3n) span[class*="px-"] {
+  background: transparent !important;
+  color: var(--pv-white) !important;
+  border-color: var(--pv-pink);
+}
+#tools .grid.lg\:grid-cols-3 > div > div:first-child {
+  background: var(--pv-white);
+  border: 2px solid var(--pv-ink);
+  border-radius: var(--pv-radius);
+}
+.dark #tools .grid.lg\:grid-cols-3 > div:nth-child(3n) { background: #0F1016; border-color: var(--pv-pink); }
+#tools [class*="rounded-[36px]"] {
+  background: var(--pv-surface-alt);
+  border: 2px solid var(--pv-line);
+  box-shadow: var(--pv-shadow);
+}
+
+/* Projects: filters as square tabs, cards white with framed image */
+#projects .flex.flex-wrap.justify-center.gap-2 { justify-content: flex-start; }
+#projects .flex.flex-wrap.justify-center.gap-2 > button {
+  background: var(--pv-surface);
+  color: var(--pv-text);
+  border: 2px solid var(--pv-line);
+  border-radius: var(--pv-radius);
+  box-shadow: 0 3px 0 var(--pv-line);
+}
+#projects .flex.flex-wrap.justify-center.gap-2 > button[class*="bg-[#a73453]"] {
+  background: var(--pv-pink);
+  color: var(--pv-ink);
+}
+#projects .grid.lg\:grid-cols-3 > div > div:first-child { border-bottom: 2px solid var(--pv-line); }
+#projects .grid.lg\:grid-cols-3 > div > div:first-child > div.absolute {
+  font-family: var(--pv-pixel);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: .03em;
+  border: 2px solid var(--pv-ink);
+  border-radius: var(--pv-radius);
+  box-shadow: 2px 2px 0 var(--pv-ink);
+  backdrop-filter: none;
+  white-space: nowrap;
+  max-width: calc(50% - 20px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#projects .grid.lg\:grid-cols-3 > div > div:first-child > div.absolute.left-4 { background: var(--pv-white); color: var(--pv-ink); }
+#projects .grid.lg\:grid-cols-3 > div > div:first-child > div.absolute.right-4 { background: var(--pv-pink); color: var(--pv-ink); }
+#projects .grid.lg\:grid-cols-3 > div h3 { color: var(--pv-text); }
+#projects .grid.lg\:grid-cols-3 > div > div:last-child > button:last-child {
+  background: var(--pv-ink);
+  color: var(--pv-white);
+  border: 2px solid var(--pv-ink);
+  border-radius: var(--pv-radius);
+}
+#projects .grid.lg\:grid-cols-3 > div > div:last-child > button:last-child:hover { background: var(--pv-pink); color: var(--pv-ink); }
+.dark #projects .grid.lg\:grid-cols-3 > div > div:last-child > button:last-child { background: var(--pv-pink); color: var(--pv-ink); border-color: var(--pv-pink); }
+#projects .grid.lg\:grid-cols-3 > div [class*="bg-[#ffeff9]"][class*="rounded-2xl"] {
+  background: var(--pv-grey);
+  border: 2px solid var(--pv-ink);
+}
+.dark #projects .grid.lg\:grid-cols-3 > div [class*="bg-[#ffeff9]"][class*="rounded-2xl"] { background: var(--pv-surface-alt); border-color: var(--pv-pink); }
+#projects > div > .mt-12 > button {
+  border: 2px solid var(--pv-line);
+  border-radius: var(--pv-radius);
+  box-shadow: var(--pv-shadow);
+  color: var(--pv-text);
+  background: var(--pv-surface);
+}
+
+/* New-project extras (simulated badge, date, download buttons) */
+.pv-sim-badge {
+  font-family: var(--pv-pixel);
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--pv-pink);
+  background: var(--pv-ink);
+  border: 2px solid var(--pv-ink);
+  border-radius: var(--pv-radius);
+  padding: 4px 8px;
+}
+.pv-date {
+  font-family: var(--pv-pixel);
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--pv-text);
+}
+.pv-download {
+  border: 2px solid var(--pv-line);
+  border-radius: var(--pv-radius);
+  box-shadow: 0 3px 0 var(--pv-line);
+  background: var(--pv-surface);
+  color: var(--pv-text);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.pv-download:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--pv-line); }
+.pv-download.pv-download-primary { background: var(--pv-pink); color: var(--pv-ink); }
+
+/* Work timeline: grey cards, square markers */
+#work .relative.border-l-2 { border-left: 2px dashed var(--pv-line); }
+#work [class*="rounded-[28px]"] { background: var(--pv-surface-alt); }
+#work .absolute.rounded-full {
+  border-radius: 0;
+  background: var(--pv-pink);
+  border: 3px solid var(--pv-line);
+}
+
+/* Education */
+#education [class*="rounded-[32px]"] .border-b { border-bottom: 2px solid var(--pv-line); }
+
+/* Certificates: alternate white / grey */
+#certificates .grid.md\:grid-cols-2 > div:nth-child(4n+2),
+#certificates .grid.md\:grid-cols-2 > div:nth-child(4n+3) { background: var(--pv-surface-alt); }
+#certificates .grid.md\:grid-cols-2 > div [class*="rounded-2xl"][class*="border"] { border: 2px solid var(--pv-line); }
+
+/* Organizations: alternate white / grey */
+#organizations .grid.lg\:grid-cols-3 > div:nth-child(2n) { background: var(--pv-surface-alt); }
+#organizations .grid.lg\:grid-cols-3 > div [class*="rounded-2xl"][class*="overflow-hidden"] { border: 2px solid var(--pv-line); }
+
+/* ---------- 9. CTA (#contact): the dark contrast block ---------- */
+#contact > div > div:first-child {
+  background: var(--pv-ink);
+  border: 2px solid var(--pv-ink);
+  border-radius: var(--pv-radius-lg);
+  box-shadow: 0 8px 0 var(--pv-pink);
+  text-align: left;
+}
+.dark #contact > div > div:first-child { border-color: var(--pv-pink); background: #0F1016; }
+#contact h2 { color: var(--pv-white); }
+#contact h2::after {
+  content: "";
+  display: block;
+  width: 72px; height: 8px;
+  margin-top: 14px;
+  background: var(--pv-pink);
+}
+#contact .max-w-3xl { margin-left: 0; }
+#contact .max-w-3xl p { margin-left: 0; color: #E6E6EC; }
+#contact .flex.flex-col.sm\:flex-row { justify-content: flex-start; }
+#contact .flex.flex-col.sm\:flex-row > button:first-child {
+  background: var(--pv-pink);
+  color: var(--pv-ink);
+  border: 2px solid var(--pv-pink);
+  box-shadow: 0 4px 0 var(--pv-white);
+  scale: 1;
+}
+#contact .flex.flex-col.sm\:flex-row > button:last-child {
+  background: transparent;
+  color: var(--pv-white);
+  border: 2px solid var(--pv-white);
+}
+#contact .flex.flex-col.sm\:flex-row > button:hover { transform: translateY(-2px); }
+
+/* ---------- 10. Footer: dark ---------- */
+footer {
+  background: var(--pv-ink);
+  color: var(--pv-grey);
+  border-top: 2px solid var(--pv-ink);
+}
+.dark footer { background: #0F1016; border-top-color: var(--pv-pink); }
+footer :is(p, span, h3, h4, a, button):not([class*="bg-[#a73453]"]):not([class*="bg-white"]):not([class*="bg-white"] *) { color: var(--pv-grey); }
+footer :is(a, button):not([class*="bg-[#a73453]"]):not([class*="bg-white"]):hover { color: var(--pv-pink); }
+footer :is(a, button)[class*="bg-white"] { border: 2px solid var(--pv-pink); }
+footer .font-serif { font-family: var(--pv-pixel); font-size: 1.9rem; font-weight: 400; letter-spacing: 0; color: var(--pv-pink); }
+
+/* ---------- 11. Modals ---------- */
+.fixed.inset-0 > div:is([class*="rounded-[3"], [class*="rounded-[2"], .rounded-3xl) {
+  border: 2px solid var(--pv-ink);
+  border-radius: var(--pv-radius-lg);
+  box-shadow: 0 8px 0 var(--pv-ink);
+}
+.dark .fixed.inset-0 > div:is([class*="rounded-[3"], [class*="rounded-[2"], .rounded-3xl) { border-color: var(--pv-pink); box-shadow: 0 8px 0 var(--pv-pink); }
+.fixed.inset-0 :is([class*="rounded-[3"], [class*="rounded-[2"], .rounded-3xl, .rounded-2xl) { border-radius: var(--pv-radius-lg); }
+.fixed.inset-0 :is(a, button, span).rounded-full { border-radius: var(--pv-radius); }
+
+/* ---------- 12. Animation helpers (used by src/animations.ts) ---------- */
+.pv-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: .08em;   /* keep descenders out of the mask */
+  margin-bottom: -.08em;
+}
+.pv-wi { display: inline-block; will-change: transform, opacity; }
+
+/* ---------- 13. Small screens ---------- */
+@media (max-width: 480px) {
+  #home::before, #home::after { transform: scale(.7); }
+  main section:not(#home):not(#contact) h2 { line-height: 1.5; }
+  #home .absolute.backdrop-blur-md.-left-8 { left: -0.5rem; }
+}
+
+/* ---------- 14. Fixes after visual QA ---------- */
+/* "Simulated data" label must never be truncated or restyled as a category badge */
+#projects .grid.lg\:grid-cols-3 > div > div:first-child > div.pv-sim-badge {
+  max-width: none;
+  overflow: visible;
+  text-overflow: clip;
+  background: var(--pv-ink);
+  color: var(--pv-pink);
+  border-color: var(--pv-ink);
+}
+header.fixed > div > button:first-child > span { white-space: nowrap; }

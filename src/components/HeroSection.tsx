@@ -117,6 +117,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetInTouch, onViewWo
             >
               {t.viewWork}
             </button>
+            {/* NEW: direct CV download in the hero */}
+            <a
+              href={HERO_DATA.cvPdfUrl}
+              download
+              className="pv-btn-secondary pv-hero-cv px-8 py-3.5 text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-sm">download</span>
+              {TRANSLATIONS[lang].about.downloadCv}
+            </a>
           </div>
         </div>
 
