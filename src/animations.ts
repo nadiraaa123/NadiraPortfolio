@@ -40,7 +40,6 @@ const CARD_SEL = [
   '#work [class*="rounded-[28px]"]',
   '#education [class*="rounded-[32px]"]',
   '#certificates .grid.md\\:grid-cols-2 > div',
-  '#certificates .pv-activity-grid > div',
   '#organizations .grid.lg\\:grid-cols-3 > div',
 ].join(',');
 

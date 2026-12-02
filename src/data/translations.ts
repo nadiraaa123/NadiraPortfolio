@@ -46,7 +46,7 @@ const ENGLISH_STRINGS = {
     filterAll: 'All',
     viewLive: 'Live Demo / Report',
     viewGithub: 'GitHub Repo',
-    viewCaseStudy: 'Case Study',
+    viewCaseStudy: 'View more details about this project',
     loadMore: 'Load More Projects',
     showLess: 'Show Less'
   },

@@ -3,6 +3,10 @@ import { ORGANIZATIONS_DATA } from '../data/portfolioData';
 
 export const OrganizationsSection: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  // NEW: show max 6 cards, rest behind "View more"
+  const [showAllOrgs, setShowAllOrgs] = useState(false);
+  const MAX_ORGS = 6;
+  const visibleOrgs = showAllOrgs ? ORGANIZATIONS_DATA : ORGANIZATIONS_DATA.slice(0, MAX_ORGS);
 
   return (
     <section id="organizations" className="py-16 lg:py-24 bg-[#ffeff9]/30 dark:bg-[#1a0e19]/50">
@@ -23,7 +27,7 @@ export const OrganizationsSection: React.FC = () => {
 
         {/* Organizations Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {ORGANIZATIONS_DATA.map((org) => (
+          {visibleOrgs.map((org) => (
             <div
               key={org.id}
               className="p-7 bg-white dark:bg-[#20121e] rounded-[32px] border border-[#f4dced] dark:border-[#42263e] shadow-sm hover:shadow-xl transition-all flex flex-col justify-between hover:-translate-y-1"
@@ -145,6 +149,17 @@ export const OrganizationsSection: React.FC = () => {
           ))}
         </div>
 
+        {/* NEW: View more / Show less */}
+        {ORGANIZATIONS_DATA.length > MAX_ORGS && (
+          <div className="mt-10 text-center">
+            <button
+              onClick={() => setShowAllOrgs(!showAllOrgs)}
+              className="px-8 py-3 border-2 border-[#a73453]/30 text-[#a73453] dark:text-[#ef6b8a] rounded-full text-xs sm:text-sm font-bold hover:bg-[#a73453]/10 transition-all duration-300 inline-flex items-center gap-2 cursor-pointer"
+            >
+              {showAllOrgs ? 'Show less' : `View more (${ORGANIZATIONS_DATA.length - MAX_ORGS} more)`}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Lightbox Image Preview Modal */}

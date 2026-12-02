@@ -27,13 +27,6 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
             <span className="px-3 py-1 bg-[#a73453]/10 dark:bg-[#ef6b8a]/20 text-[#a73453] dark:text-[#ef6b8a] rounded-full text-[11px] font-bold uppercase tracking-wider">
               {project.category} Case Study
             </span>
-            {/* NEW: simulated-data label + date */}
-            {project.dataNote && (
-              <span className="pv-sim-badge ml-2 inline-block align-middle">{project.dataNote}</span>
-            )}
-            {project.date && (
-              <span className="pv-date ml-2 inline-block align-middle">{project.date}</span>
-            )}
             <h3 className="font-serif text-2xl font-bold text-[#251723] dark:text-[#fce8f3] mt-1">
               {project.title}
             </h3>
@@ -68,18 +61,6 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
               
               {/* External Links */}
               <div className="flex flex-wrap gap-3 pt-2">
-                {/* NEW: file buttons */}
-                {project.downloads?.map((d, idx) => (
-                  <a
-                    key={d.href}
-                    href={d.href}
-                    {...(d.download ? { download: true } : { target: '_blank', rel: 'noopener noreferrer' })}
-                    className={`pv-download ${idx === 0 ? 'pv-download-primary' : ''} px-4 py-2 text-xs font-bold flex items-center gap-1.5`}
-                  >
-                    {d.icon && <span className="material-symbols-outlined text-sm">{d.icon}</span>}
-                    {d.label}
-                  </a>
-                ))}
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}

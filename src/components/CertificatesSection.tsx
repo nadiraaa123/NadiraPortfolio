@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CERTIFICATES_DATA, ACTIVITY_CERTIFICATES_DATA } from '../data/portfolioData';
+import { CERTIFICATES_DATA } from '../data/portfolioData';
 import { CertificateItem } from '../types';
 import { TRANSLATIONS, Language } from '../data/translations';
 
@@ -13,18 +13,22 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({
   lang
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
-  // NEW: tab for the Volunteer/Committee & Competition sub-section
-  const [activityTab, setActivityTab] = useState<'volunteer' | 'competition'>('volunteer');
-  const activityCerts = ACTIVITY_CERTIFICATES_DATA.filter((c) => c.activityType === activityTab);
+  // NEW: tabs (Training & Competency / Competition) + "View more" (max 4 cards)
+  const [certTab, setCertTab] = useState<'training' | 'competition'>('training');
+  const [showAllCerts, setShowAllCerts] = useState(false);
+  const MAX_CERTS = 4;
 
   const t = TRANSLATIONS[lang].certifications;
 
   const filteredCerts = CERTIFICATES_DATA.filter(
+    (c) => (c.certType ?? 'training') === certTab
+  ).filter(
     (c) =>
       c.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       c.issuer.toLowerCase().includes(searchTerm.toLowerCase()) ||
       c.skills.some((s) => s.toLowerCase().includes(searchTerm.toLowerCase()))
   );
+  const visibleCerts = showAllCerts ? filteredCerts : filteredCerts.slice(0, MAX_CERTS);
 
   return (
     <section id="certificates" className="py-16 lg:py-24 bg-white dark:bg-[#1a0e19] border-t border-[#f4dced]/60 dark:border-[#382035]">
@@ -59,14 +63,53 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({
           </div>
         </div>
 
+        {/* NEW: sub-tabs right under the title */}
+        <div role="tablist" aria-label="Certificate type" className="inline-flex flex-wrap p-1 mb-8 bg-white/70 dark:bg-[#281827]/70 backdrop-blur-md border border-[#f4dced] dark:border-[#42263e] rounded-full">
+          {([
+            { key: 'training', label: 'Training & Competency', icon: 'school' },
+            { key: 'competition', label: 'Competition', icon: 'emoji_events' }
+          ] as const).map((tab) => (
+            <button
+              key={tab.key}
+              role="tab"
+              aria-selected={certTab === tab.key}
+              onClick={() => { setCertTab(tab.key); setShowAllCerts(false); }}
+              className={`px-4 sm:px-5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 transition-all duration-300 cursor-pointer ${
+                certTab === tab.key
+                  ? 'bg-[#a73453] text-white shadow-md'
+                  : 'text-[#564145] dark:text-[#ddbfc3] hover:text-[#a73453]'
+              }`}
+            >
+              <span className="material-symbols-outlined text-sm">{tab.icon}</span>
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
         {/* Certifications Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredCerts.map((cert) => (
+          {visibleCerts.map((cert) => (
             <div
               key={cert.id}
               className="p-6 bg-[#fff7f9] dark:bg-[#20121e] rounded-[28px] border border-[#f4dced] dark:border-[#42263e] shadow-sm hover:shadow-md transition-all flex flex-col justify-between group hover:-translate-y-0.5"
             >
               <div>
+                {/* NEW: certificate preview */}
+                {cert.certificateImageUrl && (
+                  <button
+                    type="button"
+                    onClick={() => onSelectCertificate(cert)}
+                    aria-label={`Preview ${cert.title}`}
+                    className="block w-full aspect-[16/9] mb-4 rounded-2xl overflow-hidden border border-[#f4dced] dark:border-[#42263e] bg-white dark:bg-[#281827] cursor-pointer"
+                  >
+                    <img
+                      src={cert.certificateImageUrl}
+                      alt={cert.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </button>
+                )}
                 <div className="flex items-start justify-between gap-4 mb-3">
                   <div className="p-3 bg-white dark:bg-[#281827] rounded-2xl shadow-sm border border-[#f4dced] dark:border-[#42263e]">
                     <span className="material-symbols-outlined text-2xl text-[#a73453] dark:text-[#ef6b8a]">
@@ -107,8 +150,8 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({
                 onClick={() => onSelectCertificate(cert)}
                 className="inline-flex items-center justify-center gap-2 w-full py-3 bg-[#a73453] text-white hover:bg-[#871a3c] rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer"
               >
-                <span className="material-symbols-outlined text-base">picture_as_pdf</span>
-                {t.viewMore}
+                <span className="material-symbols-outlined text-base">visibility</span>
+                See
               </button>
             </div>
           ))}
@@ -128,97 +171,18 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({
           </div>
         )}
 
-        {/* NEW: Volunteer/Committee & Competition certificates */}
-        <div className="mt-20">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-8">
-            <div>
-              <span className="text-xs font-bold text-[#a73453] dark:text-[#ef6b8a] uppercase tracking-widest block mb-2">
-                Beyond the Classroom
-              </span>
-              <h3 className="pv-reveal font-serif text-2xl lg:text-3xl text-[#251723] dark:text-[#fce8f3] font-semibold">
-                Volunteer, Committee &amp; Competition
-              </h3>
-            </div>
-
-            {/* Tabs */}
-            <div role="tablist" aria-label="Certificate type" className="inline-flex p-1 bg-white/70 dark:bg-[#281827]/70 backdrop-blur-md border border-[#f4dced] dark:border-[#42263e] rounded-full">
-              {([
-                { key: 'volunteer', label: 'Volunteer / Committee', icon: 'volunteer_activism' },
-                { key: 'competition', label: 'Competition', icon: 'emoji_events' }
-              ] as const).map((tab) => (
-                <button
-                  key={tab.key}
-                  role="tab"
-                  aria-selected={activityTab === tab.key}
-                  onClick={() => setActivityTab(tab.key)}
-                  className={`px-4 sm:px-5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 transition-all duration-300 cursor-pointer ${
-                    activityTab === tab.key
-                      ? 'bg-[#a73453] text-white shadow-md'
-                      : 'text-[#564145] dark:text-[#ddbfc3] hover:text-[#a73453]'
-                  }`}
-                >
-                  <span className="material-symbols-outlined text-sm">{tab.icon}</span>
-                  {tab.label}
-                </button>
-              ))}
-            </div>
+        {/* NEW: View more / Show less */}
+        {filteredCerts.length > MAX_CERTS && (
+          <div className="mt-10 text-center">
+            <button
+              onClick={() => setShowAllCerts(!showAllCerts)}
+              className="px-8 py-3 border-2 border-[#a73453]/30 text-[#a73453] dark:text-[#ef6b8a] rounded-full text-xs sm:text-sm font-bold hover:bg-[#a73453]/10 transition-all duration-300 inline-flex items-center gap-2 cursor-pointer"
+            >
+              {showAllCerts ? 'Show less' : `View more certificates (${filteredCerts.length - MAX_CERTS} more)`}
+              <span className="material-symbols-outlined text-sm">{showAllCerts ? 'expand_less' : 'expand_more'}</span>
+            </button>
           </div>
-
-          {activityCerts.length > 0 ? (
-            <div key={activityTab} className="pv-activity-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {activityCerts.map((cert) => (
-                <div
-                  key={cert.id}
-                  className="group bg-white/80 dark:bg-[#20121e]/80 backdrop-blur-md rounded-[24px] border border-[#f4dced] dark:border-[#42263e] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
-                >
-                  {/* Preview */}
-                  <button
-                    type="button"
-                    onClick={() => onSelectCertificate(cert)}
-                    className="relative aspect-[4/3] bg-[#fff7f9] dark:bg-[#281827] overflow-hidden cursor-pointer"
-                    aria-label={`Preview ${cert.title}`}
-                  >
-                    {cert.certificateImageUrl && (
-                      <img
-                        src={cert.certificateImageUrl}
-                        alt={cert.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                      />
-                    )}
-                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/90 dark:bg-[#1a0e19]/90 text-[#a73453] dark:text-[#ef6b8a]">
-                      {cert.activityType === 'competition' ? 'Competition' : 'Volunteer'}
-                    </span>
-                  </button>
-
-                  {/* Info */}
-                  <div className="p-5 flex flex-col flex-1">
-                    <h4 className="font-bold text-sm text-[#251723] dark:text-[#fce8f3] leading-snug mb-1">
-                      {cert.title}
-                    </h4>
-                    <p className="text-xs text-[#564145] dark:text-[#ddbfc3] mb-4">
-                      {cert.issuer} &middot; {cert.date}
-                    </p>
-                    <button
-                      onClick={() => onSelectCertificate(cert)}
-                      className="mt-auto inline-flex items-center justify-center gap-2 w-full py-2.5 bg-[#a73453] text-white hover:bg-[#871a3c] rounded-full text-xs font-bold transition-colors cursor-pointer"
-                    >
-                      <span className="material-symbols-outlined text-base">visibility</span>
-                      See
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-12 bg-white/60 dark:bg-[#20121e]/60 backdrop-blur-md rounded-3xl border border-dashed border-[#f4dced] dark:border-[#42263e]">
-              <span className="material-symbols-outlined text-3xl text-[#a73453]/60">workspace_premium</span>
-              <p className="text-sm font-semibold text-[#564145] dark:text-[#ddbfc3] mt-2">
-                Certificates coming soon.
-              </p>
-            </div>
-          )}
-        </div>
+        )}
 
       </div>
     </section>

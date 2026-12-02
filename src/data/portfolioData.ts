@@ -66,7 +66,7 @@ export const PROJECTS_DATA: Project[] = [
   {
     id: "Buyer & Stock Monitoring Workbook",
     title: "Buyer & Stock Monitoring Workbook (Used-Car Auction)",
-    subtitle: "Excel stock & buyer monitoring for a used-car auction scenario",
+    subtitle: "Excel stock & buyer monitoring · simulated used-car auction data",
     category: "Data Analysis",
     tags: ["Excel", "Pivot Table", "INDEX/MATCH", "COUNTIFS", "PowerPoint", "Python (data simulation)"],
     description: "An Excel workbook that monitors stock and buyers for a used-car auction scenario: data quality checks, stock aging, sell-through rate, and buyer RFM segmentation.",
@@ -85,12 +85,9 @@ export const PROJECTS_DATA: Project[] = [
     ],
     toolsUsed: ["Excel", "Pivot Table", "INDEX/MATCH", "COUNTIFS", "PowerPoint", "Python (data simulation)"],
     featured: true,
-    date: "Dec 2026",
-    dataNote: "Simulated data",
-    downloads: [
-      { label: "Download Workbook", href: "files/buyer-stock-monitoring-workbook.xlsx", icon: "download", download: true },
-      { label: "View Deck", href: "files/buyer-stock-recommendation-deck.pdf", icon: "slideshow" }
-    ]
+    // TODO: replace with the real links (same buttons as the other projects)
+    liveUrl: "files/buyer-stock-monitoring-workbook.xlsx",
+    githubUrl: "https://github.com/nadiraaa123/Buyer-Stock-Monitoring-Workbook"
   },
   {
     id: "HR Recruitment Automation",
@@ -497,6 +494,7 @@ export const CERTIFICATES_DATA: CertificateItem[] = [
   },
   {
     id: "cert-6",
+    certType: "competition",
     title: "The Best Group Technology Software",
     issuer: "President University",
     date: "May 2025",
@@ -511,23 +509,6 @@ export const CERTIFICATES_DATA: CertificateItem[] = [
 export function getCertificatesData(_lang?: Language): CertificateItem[] {
   return CERTIFICATES_DATA;
 }
-
-// NEW: Volunteer/Committee & Competition certificates (sub-section under Certificates)
-// To add one: put the image in public/certificates/activity/ and copy an entry below.
-export const ACTIVITY_CERTIFICATES_DATA: CertificateItem[] = [
-  {
-    id: "act-comp-1",
-    activityType: "competition",
-    title: "The Best Group Technology Software",
-    issuer: "President University",
-    date: "May 2025",
-    credentialId: "-",
-    skills: ["JSP", "Java", "AI Studio"],
-    badgeColor: "bg-[#a73453]/10 text-[#a73453]",
-    certificateImageUrl: "certificates/ZENMON WINNER.jpg",
-    summary: "Award for best innovation in AI-based application development to support public health."
-  }
-];
 
 export const ORGANIZATIONS_DATA: OrganizationItem[] = [
   {

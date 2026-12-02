@@ -107,12 +107,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
                     {isInd ? 'Unggulan' : 'Featured'}
                   </div>
                 )}
-                {/* NEW: visible simulated-data label */}
-                {project.dataNote && (
-                  <div className="pv-sim-badge absolute bottom-4 left-4">
-                    {project.dataNote}
-                  </div>
-                )}
               </div>
 
               {/* Content */}
@@ -136,10 +130,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
                   <p className="text-xs font-semibold text-[#6c49b3] dark:text-[#c084fc] mb-3">
                     {project.subtitle}
                   </p>
-                  {/* NEW: project date */}
-                  {project.date && (
-                    <p className="pv-date mb-3">{project.date}</p>
-                  )}
                   <p className="text-xs text-[#564145] dark:text-[#ddbfc3] leading-relaxed line-clamp-3 mb-4">
                     {project.description}
                   </p>
@@ -163,23 +153,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
                     </div>
                   )}
                 </div>
-
-                {/* NEW: file buttons (Download Workbook / View Deck) */}
-                {project.downloads && project.downloads.length > 0 && (
-                  <div className="grid grid-cols-2 gap-2 mt-2">
-                    {project.downloads.map((d, idx) => (
-                      <a
-                        key={d.href}
-                        href={d.href}
-                        {...(d.download ? { download: true } : { target: '_blank', rel: 'noopener noreferrer' })}
-                        className={`pv-download ${idx === 0 ? 'pv-download-primary' : ''} py-2.5 text-[11px] font-bold flex items-center justify-center gap-1.5`}
-                      >
-                        {d.icon && <span className="material-symbols-outlined text-sm">{d.icon}</span>}
-                        {d.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
 
                 {/* Card Action */}
                 <button

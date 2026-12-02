@@ -65,8 +65,8 @@ export interface CertificateItem {
   certificatePdfUrl?: string;
   certificateImageUrl?: string;
   summary?: string;
-  // NEW (optional): used by the Volunteer/Committee & Competition sub-section
-  activityType?: 'volunteer' | 'competition';
+  // NEW (optional): certificate tab. Missing = 'training' (Training & Competency)
+  certType?: 'training' | 'competition';
 }
 
 export interface OrganizationItem {
