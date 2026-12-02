@@ -492,6 +492,18 @@ export const CERTIFICATES_DATA: CertificateItem[] = [
     summary: "A foundational course designed for beginners to build a career foundation in Artificial Intelligence (AI) and understand its concepts and applications."
   },
   {
+    id: "cert-7",
+    certType: "competition",
+    title: "Finalist – The Great Beyond Business Plan Competition 2026",
+    issuer: "HIMAGI Universitas Padjadjaran",
+    date: "2026",
+    credentialId: "-",
+    skills: ["Business Plan", "Digital Business", "Pitching"],
+    badgeColor: "bg-[#c2410c]/10 text-[#c2410c]",
+    certificateImageUrl: "certificates/tgb-finalist-2026.jpg",
+    summary: "Finalist of The Great Beyond Business Plan Competition 2026, recognized for hard work, dedication, and contribution to the competition."
+  },
+  {
     id: "cert-6",
     certType: "competition",
     title: "The Best Group Technology Software",
