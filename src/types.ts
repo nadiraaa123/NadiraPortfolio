@@ -65,6 +65,8 @@ export interface CertificateItem {
   certificatePdfUrl?: string;
   certificateImageUrl?: string;
   summary?: string;
+  // NEW (optional): used by the Volunteer/Committee & Competition sub-section
+  activityType?: 'volunteer' | 'competition';
 }
 
 export interface OrganizationItem {

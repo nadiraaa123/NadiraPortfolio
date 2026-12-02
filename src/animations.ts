@@ -4,6 +4,7 @@
    Lenis            -> smooth scrolling (synced with ScrollTrigger)
    GSAP + ScrollTr. -> section headings only (word-by-word reveal)
    Motion           -> cards only (entrance + spring hover)
+   Visual style: the site's ORIGINAL look (see src/redesign.css).
 
    Loaded from index.html as its own module. It does not import or edit
    any React component. Elements are only hidden from JS, right before
@@ -29,6 +30,7 @@ const HEADING_SEL = [
   'main section h1',
   'main section h2',
   'main section:not(#home):not(#contact) span.uppercase.tracking-widest.block',
+  'main section .pv-reveal',
 ].join(',');
 
 const CARD_SEL = [
@@ -38,6 +40,7 @@ const CARD_SEL = [
   '#work [class*="rounded-[28px]"]',
   '#education [class*="rounded-[32px]"]',
   '#certificates .grid.md\\:grid-cols-2 > div',
+  '#certificates .pv-activity-grid > div',
   '#organizations .grid.lg\\:grid-cols-3 > div',
 ].join(',');
 
@@ -172,9 +175,8 @@ function setupHeading(el: Element) {
 const seenCards = new WeakSet<Element>();
 const SPRING = { type: 'spring', stiffness: 420, damping: 24 } as const;
 
-function lineColor(el: Element) {
-  return getComputedStyle(el).getPropertyValue('--pv-line').trim() || '#191A23';
-}
+// Soft, rose-tinted lift shadow (matches the original design)
+const HOVER_SHADOW = '0 22px 40px -18px rgba(167, 52, 83, 0.35)';
 
 function setupCard(el: HTMLElement) {
   if (seenCards.has(el)) return;
@@ -198,14 +200,12 @@ function setupCard(el: HTMLElement) {
   );
 
   hover(el, () => {
-    const c = lineColor(el);
-    animate(el, { y: -4 }, SPRING);
-    animate(el, { boxShadow: `0 9px 0 ${c}` }, { duration: 0.18 });
+    animate(el, { y: -6 }, SPRING);
+    el.style.boxShadow = HOVER_SHADOW;
+    el.style.transition = 'box-shadow .25s ease, background-color .3s, border-color .3s, color .3s';
     return () => {
       animate(el, { y: 0 }, SPRING);
-      animate(el, { boxShadow: `0 5px 0 ${c}` }, { duration: 0.18 }).then(() => {
-        el.style.boxShadow = ''; // hand control back to CSS (dark-mode colour etc.)
-      });
+      el.style.boxShadow = ''; // back to the card's own Tailwind shadow
     };
   });
 }

@@ -512,6 +512,23 @@ export function getCertificatesData(_lang?: Language): CertificateItem[] {
   return CERTIFICATES_DATA;
 }
 
+// NEW: Volunteer/Committee & Competition certificates (sub-section under Certificates)
+// To add one: put the image in public/certificates/activity/ and copy an entry below.
+export const ACTIVITY_CERTIFICATES_DATA: CertificateItem[] = [
+  {
+    id: "act-comp-1",
+    activityType: "competition",
+    title: "The Best Group Technology Software",
+    issuer: "President University",
+    date: "May 2025",
+    credentialId: "-",
+    skills: ["JSP", "Java", "AI Studio"],
+    badgeColor: "bg-[#a73453]/10 text-[#a73453]",
+    certificateImageUrl: "certificates/ZENMON WINNER.jpg",
+    summary: "Award for best innovation in AI-based application development to support public health."
+  }
+];
+
 export const ORGANIZATIONS_DATA: OrganizationItem[] = [
   {
     id: "org-1",

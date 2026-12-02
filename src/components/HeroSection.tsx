@@ -121,7 +121,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetInTouch, onViewWo
             <a
               href={HERO_DATA.cvPdfUrl}
               download
-              className="pv-btn-secondary pv-hero-cv px-8 py-3.5 text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer"
+              className="px-8 py-3.5 border-2 border-[#a73453]/30 text-[#a73453] dark:text-[#ef6b8a] rounded-full text-xs sm:text-sm font-bold hover:bg-[#a73453]/10 transition-all duration-300 flex items-center gap-2 cursor-pointer"
             >
               <span className="material-symbols-outlined text-sm">download</span>
               {TRANSLATIONS[lang].about.downloadCv}
