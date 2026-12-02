@@ -83,9 +83,51 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                     GitHub Repository
                   </a>
                 )}
+                {/* NEW: project PDF + dataset (same button style) */}
+                {project.pdfUrl && (
+                  <a
+                    href={project.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 bg-[#a73453] text-white rounded-full text-xs font-bold flex items-center gap-1.5 hover:bg-[#871a3c] transition-colors shadow-sm"
+                  >
+                    <span className="material-symbols-outlined text-sm">picture_as_pdf</span>
+                    View PDF
+                  </a>
+                )}
+                {project.datasetUrl && (
+                  <a
+                    href={project.datasetUrl}
+                    download
+                    className="px-4 py-2 bg-white dark:bg-[#20121e] text-[#251723] dark:text-[#fce8f3] border border-[#f4dced] dark:border-[#42263e] rounded-full text-xs font-bold flex items-center gap-1.5 hover:bg-[#ffe7f8] dark:hover:bg-[#341d31] transition-colors"
+                  >
+                    <span className="material-symbols-outlined text-sm">download</span>
+                    Download Dataset
+                  </a>
+                )}
               </div>
             </div>
           </div>
+
+          {/* NEW: PDF preview */}
+          {project.pdfUrl && (
+            <div>
+              <h4 className="text-xs font-bold text-[#a73453] dark:text-[#ef6b8a] uppercase tracking-widest mb-4">
+                Project Report Preview
+              </h4>
+              <div className="rounded-2xl overflow-hidden border border-[#f4dced] dark:border-[#42263e] bg-[#fff7f9] dark:bg-[#281827]">
+                <iframe
+                  src={`${project.pdfUrl}#view=FitH`}
+                  title={`${project.title} PDF`}
+                  className="w-full h-[420px] sm:h-[520px]"
+                  loading="lazy"
+                />
+              </div>
+              <p className="text-[11px] text-[#564145] dark:text-[#ddbfc3] mt-2">
+                Preview not showing? Use the View PDF button above.
+              </p>
+            </div>
+          )}
 
           {/* Key Metrics Grid */}
           {project.metrics && project.metrics.length > 0 && (

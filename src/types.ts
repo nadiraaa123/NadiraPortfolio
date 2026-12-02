@@ -23,6 +23,8 @@ export interface Project {
   featured?: boolean;
   chartData?: { name: string; value: number; benchmark?: number }[];
   // NEW (optional): only rendered when present
+  pdfUrl?: string;      // project report/deck, previewed in the modal
+  datasetUrl?: string;  // downloadable dataset
   date?: string;
   dataNote?: string;
   downloads?: { label: string; href: string; icon?: string; download?: boolean }[];
