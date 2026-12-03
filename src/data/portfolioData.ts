@@ -321,6 +321,24 @@ export const PROJECTS_DATA: Project[] = [
     liveUrl: "pdf/Online Booking Ticket System_Information System Analysis & Design.pdf"
   },
   {
+    id: "WasteWise",
+    title: "WasteWise – Smart Waste Management System",
+    subtitle: "AI Challenge 2026 Semifinalist · Team KICAUMANIAA",
+    category: "Web Dev",
+    tags: ["Django", "Python", "Random Forest", "Llama 3", "Groq API"],
+    description: "KICAUMANIAA developed an end-to-end Smart Waste Management System tailored for the Jakarta Environmental Agency (Dinas Lingkungan Hidup Provinsi DKI Jakarta) as part of the AI Challenge 2026, where we proudly advanced to the Semifinals! 🏆",
+    fullStory: "KICAUMANIAA developed an end-to-end Smart Waste Management System tailored for the Jakarta Environmental Agency (Dinas Lingkungan Hidup Provinsi DKI Jakarta) as part of the AI Challenge 2026, where we proudly advanced to the Semifinals! Building this platform was an incredible journey combining data science, full-stack development, and AI. Watch the demo video to see a walkthrough of the platform's dashboard, system architecture, and features.",
+    image: "images/wastewise.jpg",
+    keyInsights: [
+      "Backend: Built robust and scalable architecture using Django.",
+      "AI Model: Implemented predictive classification powered by Random Forest.",
+      "AI Chatbot: Integrated Llama 3 to act as an intuitive conversational assistant, allowing non-IT users to effortlessly query and navigate the system without needing any coding background."
+    ],
+    toolsUsed: ["Django", "Python", "Pandas", "Random Forest", "Llama 3 (Groq API)", "Tailwind CSS"],
+    featured: true,
+    liveUrl: "https://youtu.be/SqG_48g3bA0?si=wsfANecguS6S2ViI"
+  },
+  {
     id: "KATA WEBSITE",
     title: "KATA WEBSITE",
     subtitle: "Group Project for Multimedia Course",
