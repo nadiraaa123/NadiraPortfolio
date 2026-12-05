@@ -62,7 +62,31 @@ export function getSkillCategories(_lang?: Language): TechSkillCategory[] {
 }
 
 export const PROJECTS_DATA: Project[] = [
-  // NEW PROJECT (added first)
+  {
+    id: "ManuSense",
+    title: "ManuSense: AI Manufacturing Intelligence System",
+    subtitle: "Production monitoring, predictive maintenance & operations assistant · simulated plant data",
+    category: "Web Dev",
+    tags: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Scikit-learn"],
+    description: "A deployed manufacturing intelligence platform with production, OEE, quality, energy and machine status dashboards, machine failure prediction, anomaly detection and an assistant that answers from verified plant metrics.",
+    fullStory: "Plant managers often piece together production, quality, energy and maintenance data from separate spreadsheets, so problems such as a machine drifting toward failure are noticed late. ManuSense brings these into one web application. The frontend (Next.js, TypeScript, Tailwind CSS, Recharts) shows production, OEE, quality, energy and machine status dashboards with shared line and date filters. A FastAPI REST API on PostgreSQL computes every metric in SQL, is secured with JWT authentication and role-based access for Admin, Analyst and Viewer users, and exports PDF and Excel reports. For predictive maintenance, failure classifiers were trained and compared on the AI4I 2020 dataset (10,000 records); physics-based features (power, temperature difference, tool strain) raised Random Forest hold-out F1 from 0.68 to 0.88, and an Isolation Forest flags unusual readings against each machine's own baseline. The operations assistant answers questions from SQL-computed facts with cited sources; an optional local LLM (Ollama) can rewrite the answer, and any number it adds that is not in the verified facts is flagged. The live demo runs the assistant in rule-based mode because no local LLM is available on Vercel. Operational records come from a simulated 12-machine, 6-month plant and are labelled as demo data in the interface. Deployed on Vercel and Supabase and covered by 88 automated tests (pytest and Vitest).",
+    image: "projects/manusense.jpg",
+    metrics: [
+      { label: "Failure model F1 (hold-out)", value: "0.88", change: "from 0.68 with feature engineering" },
+      { label: "Precision / recall", value: "0.93 / 0.82" },
+      { label: "Automated tests", value: "88" }
+    ],
+    keyInsights: [
+      "Full-stack architecture: Next.js and TypeScript frontend, FastAPI REST API with 44 endpoints, PostgreSQL with versioned migrations.",
+      "Predictive maintenance: Random Forest selected over Logistic Regression and XGBoost by cross-validated F2 score, with a tuned decision threshold.",
+      "Grounded assistant: answers are built from SQL-computed metrics with sources, so the AI cannot introduce unverified numbers.",
+      "Engineering practices: JWT and role-based access, validated data imports, PDF and Excel report export, and an automated test suite."
+    ],
+    toolsUsed: ["Next.js", "TypeScript", "Tailwind CSS", "Recharts", "FastAPI", "PostgreSQL", "SQLAlchemy", "Scikit-learn", "Pandas", "OpenPyXL", "JWT", "pytest", "Vercel", "Supabase"],
+    featured: true,
+    liveUrl: "https://manusense.vercel.app",
+    githubUrl: "https://github.com/nadiraaa123/manufactsense"
+  },
   {
     id: "Buyer & Stock Monitoring Workbook",
     title: "Buyer & Stock Monitoring Workbook (Used-Car Auction)",
