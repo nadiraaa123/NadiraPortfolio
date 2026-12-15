@@ -14,8 +14,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
   const projectsData = getProjectsData(lang);
 
   const categories = isInd
-    ? ['Semua', 'Analisis Data', 'Data Science', 'Data Engineering', 'Web Dev', 'Analisis Bisnis & Sistem']
-    : ['All', 'Data Analysis', 'Data Science', 'Data Engineering', 'Web Dev', 'Business & System Analysis'];
+    ? ['Semua', 'Analisis Data', 'Data Science', 'Data Engineering', 'Web Dev', 'Analisis Bisnis & Sistem', 'Otomasi IT & Infrastruktur']
+    : ['All', 'Data Analysis', 'Data Science', 'Data Engineering', 'Web Dev', 'Business & System Analysis', 'IT Automation & Infrastructure'];
 
   const [selectedCategory, setSelectedCategory] = useState<string>(categories[0]);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
@@ -30,6 +30,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
         }
         if (selectedCategory === 'Data Engineering') {
           return p.category.includes('Engineering') || p.category.includes('Engineer');
+        }
+        if (selectedCategory === 'Otomasi IT & Infrastruktur' || selectedCategory === 'IT Automation & Infrastructure') {
+          return p.category.includes('Automation') || p.category.includes('Otomasi');
         }
         if (selectedCategory === 'Analisis Bisnis & Sistem' || selectedCategory === 'Business & System Analysis') {
           return p.category.includes('Bisnis') || p.category.includes('Business') || p.category.includes('System');

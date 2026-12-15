@@ -54,6 +54,12 @@ export const SKILL_CATEGORIES: TechSkillCategory[] = [
     icon: "palette",
     accentColor: "#006c4c",
     skills: ["Figma", "Canva", "Draw.io", "Prototyping", "Design Systems", "User Research", "Wireframing"]
+  },
+  {
+    title: "IT Automation & Infrastructure",
+    icon: "dns",
+    accentColor: "#003724",
+    skills: ["Linux (Ubuntu)", "Bash", "SSH", "Docker", "Docker Compose", "Kubernetes (kind)", "GitHub Actions", "Git"]
   }
 ];
 
@@ -62,6 +68,31 @@ export function getSkillCategories(_lang?: Language): TechSkillCategory[] {
 }
 
 export const PROJECTS_DATA: Project[] = [
+  {
+    id: "InfraOps Audit Toolkit",
+    title: "InfraOps Audit Toolkit: Automated Linux Health Check & Security Audit",
+    subtitle: "BAU automation for Linux servers · Docker lab & Kubernetes CronJob",
+    category: "IT Automation & Infrastructure",
+    tags: ["Linux", "Bash", "Python", "Docker", "Kubernetes", "GitHub Actions"],
+    description: "A read-only toolkit that runs health checks and security audits on multiple Linux servers over SSH and produces PASS/WARN/FAIL findings as JSON and HTML reports.",
+    fullStory: "Checking servers by hand (disk, memory, open ports, SSH settings, user accounts) is repetitive and easy to skip, and the results are rarely recorded in a form an auditor can review. This toolkit automates those routine checks. Bash scripts run 20 read-only checks per server across three categories: system health (uptime, load, memory, disk, inodes, failed services, pending security updates), network diagnostics (IP configuration, listening ports against an allowlist, DNS, gateway reachability) and security audit (SSH root login and password authentication, UID 0 accounts, empty passwords, sudo group members, permissions of /etc/passwd and /etc/shadow, world-writable files), with security checks referencing CIS Ubuntu benchmark controls. A Python runner (paramiko) connects to every host in an inventory in parallel, streams the scripts over SSH without leaving files on the target, and runs them under a sudo rule restricted to a single command. Results are collected as JSON Lines and rendered into JSON and HTML reports with recommendations; a FAIL means a misconfiguration was found, while an ERROR means the host could not be checked. The lab runs on Docker Compose with three Ubuntu servers, two of them deliberately misconfigured, plus one unreachable host to test error handling. The same image runs as an hourly Kubernetes CronJob on a local kind cluster with a non-root, read-only container. GitHub Actions runs ShellCheck, Ruff and pytest on every push. All servers are local lab containers; no cloud resources are used.",
+    image: "projects/infraops-report.png",
+    metrics: [
+      { label: "Checks per server", value: "20" },
+      { label: "Misconfigurations detected", value: "4 FAIL", change: "per misconfigured lab server" },
+      { label: "Automated tests", value: "11" }
+    ],
+    keyInsights: [
+      "Read-only by design: scripts only read configuration, and the audit user may run exactly one command through sudo (least privilege).",
+      "Reliable SSH settings check: uses sshd -T to read the effective configuration instead of grepping config files, which Include files can override.",
+      "Clear error handling: separates FAIL (misconfiguration found) from ERROR (host unreachable or timed out), so a broken check is never reported as a pass.",
+      "Same tool, three ways to run: local Python, a Docker Compose service, and a Kubernetes CronJob with a non-root, read-only filesystem.",
+      "CI quality gate: ShellCheck, Ruff and pytest run on every push through GitHub Actions."
+    ],
+    toolsUsed: ["Linux (Ubuntu 24.04)", "Bash", "Python", "Paramiko", "Jinja2", "Docker", "Docker Compose", "Kubernetes (kind)", "GitHub Actions", "pytest", "ShellCheck", "Ruff"],
+    featured: true,
+    githubUrl: "https://github.com/nadiraaa123/infraops-audit-toolkit"
+  },
   {
     id: "ManuSense",
     title: "ManuSense: AI Manufacturing Intelligence System",
