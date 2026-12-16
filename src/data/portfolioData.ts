@@ -238,6 +238,34 @@ export const PROJECTS_DATA: Project[] = [
     liveUrl: "https://drive.google.com/file/d/1gizB7hVuyTundmld0FOAJEc9d4NJPKSb/view?usp=sharing",
     githubUrl: "https://github.com/nadiraaa123/E-Commerce-Customer-Behavior-Analysis"
   },
+    {
+    id: "ProcureLab Procurement Simulation",
+    title: "ProcureLab: Procurement Simulation System (PR to PO & Tender Evaluation)",
+    subtitle: "Routine purchasing & service tender case studies · simulated data",
+    category: "Business & System Analysis",
+    tags: ["Procurement", "Excel", "Python", "JavaScript", "Chart.js", "Vendor Evaluation"],
+    description: "A procurement portfolio covering two case studies: routine purchasing (PR, approval, 3-vendor RFQ, PO, goods receipt) for a logistics company, and a service tender evaluation for a toll road operator, delivered as an Excel workbook, a web prototype and a presentation deck.",
+    fullStory: "Procurement teams work with two very different buying patterns: many small, routine purchases that must be fast and well documented, and large tenders where every award decision has to be justified. ProcureLab simulates both. Case A follows a fictional logistics company buying spare parts, tyres, lubricants, equipment servicing and PPE over 11 months: 136 purchase orders, each with three vendor quotations. Case B is a fictional 12-month toll road maintenance tender with a Bill of Quantities, an owner estimate (HPS) of Rp 14.19 billion and four bidders. The raw purchase order export was deliberately messy (146 rows with inconsistent vendor names, mixed date and price formats, non-standard units, duplicates and blank rows); it was cleaned with Python (pandas) into 136 validated rows, with every fix recorded in a cleaning log and three questionable rows flagged for confirmation instead of deleted. The Excel workbook (12 sheets) uses live formulas such as SUMIFS, COUNTIFS, INDEX/MATCH and SUMPRODUCT for spend analysis, quotation comparison, a weighted vendor scorecard, bid tabulation and technical-price tender scoring. The web prototype (HTML, CSS, JavaScript, Chart.js) lets users create a purchase requisition, approve it, compare three quotations, issue and print a PO, and post a goods receipt; choosing a vendor that is not the lowest bidder is blocked until a justification is entered. All companies, vendors and figures are fictional and labelled as simulated data.",
+    image: "projects/procurelab.jpg",
+    metrics: [
+      { label: "Raw rows cleaned", value: "146 → 136", change: "14 data issue types fixed" },
+      { label: "On-time delivery", value: "85.5%", change: "2 vendors flagged for improvement" },
+      { label: "Tender savings vs HPS", value: "7.8%", change: "after 2% negotiation" }
+    ],
+    keyInsights: [
+      "Quotation control: 89% of purchase requisitions went to the lowest bidder; the other 15 carry a documented reason, and the 3-vendor RFQ saved Rp 113.1 million against the average quotation.",
+      "Vendor scorecard: weighted 30% price, 30% quality, 30% delivery and 10% responsiveness, which flagged one vendor for a corrective action plan and another for late deliveries (63% on time).",
+      "Tender evaluation: the winning bidder was not the cheapest; with a 70/30 technical-price weighting its technical score outweighed a Rp 742.9 million price gap, and one bid above the owner estimate was disqualified.",
+      "Sensitivity analysis: the winner changes when the technical weight drops below about 42%, so evaluation weights must be fixed in the tender documents before bids are opened.",
+      "Data quality: duplicates and blank rows removed, formats standardised against item and vendor master data, and results re-validated so quantity, price and vendor match 100%."
+    ],
+    toolsUsed: ["Excel", "Python", "Pandas", "OpenPyXL", "HTML", "CSS", "JavaScript", "Chart.js", "PowerPoint", "Vercel"],
+    featured: false,
+    liveUrl: "https://procurement-systems.vercel.app",
+    githubUrl: "https://github.com/nadiraaa123/procurement-systems",
+    pdfUrl: "files/procurelab-portfolio-deck.pdf",
+    datasetUrl: "files/procurelab-procurement-simulation.xlsx"
+  },
   {
     id: "Dagster Multi-Container Data Pipeline Workshop",
     title: "Dagster Multi-Container Data Pipeline Workshop",
