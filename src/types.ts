@@ -19,6 +19,7 @@ export interface Project {
   keyInsights?: string[];
   toolsUsed: string[];
   liveUrl?: string;
+  liveLabel?: string;   // button text for liveUrl; defaults to "Live Dashboard"
   githubUrl?: string;
   featured?: boolean;
   chartData?: { name: string; value: number; benchmark?: number }[];

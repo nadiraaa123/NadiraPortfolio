@@ -69,7 +69,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                     className="px-4 py-2 bg-[#a73453] dark:bg-[#ef6b8a] text-white rounded-full text-xs font-bold flex items-center gap-1.5 hover:bg-[#871a3c] dark:hover:bg-[#d94668] transition-colors shadow-sm"
                   >
                     <span className="material-symbols-outlined text-sm">open_in_new</span>
-                    Live Dashboard
+                    {project.liveLabel ?? 'Live Dashboard'}
                   </a>
                 )}
                 {project.githubUrl && (

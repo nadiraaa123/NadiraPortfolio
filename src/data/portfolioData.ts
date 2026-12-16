@@ -91,6 +91,8 @@ export const PROJECTS_DATA: Project[] = [
     ],
     toolsUsed: ["Linux (Ubuntu 24.04)", "Bash", "Python", "Paramiko", "Jinja2", "Docker", "Docker Compose", "Kubernetes (kind)", "GitHub Actions", "pytest", "ShellCheck", "Ruff"],
     featured: true,
+    liveUrl: "https://nadiraaa123.github.io/infraops-audit-toolkit/docs/sample-report.html",
+    liveLabel: "Sample Report (Local Lab)",
     githubUrl: "https://github.com/nadiraaa123/infraops-audit-toolkit"
   },
   {
