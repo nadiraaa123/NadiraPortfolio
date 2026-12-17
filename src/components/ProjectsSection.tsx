@@ -14,31 +14,45 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
   const projectsData = getProjectsData(lang);
 
   const categories = isInd
-    ? ['Semua', 'Analisis Data', 'Data Science', 'Data Engineering', 'Web Dev', 'Analisis Bisnis & Sistem', 'Otomasi IT & Infrastruktur']
-    : ['All', 'Data Analysis', 'Data Science', 'Data Engineering', 'Web Dev', 'Business & System Analysis', 'IT Automation & Infrastructure'];
+    ? ['Semua', 'WebDev & Otomasi', 'Analisis Data', 'Data Engineering', 'Data Science & ML', 'Analisis Bisnis & Sistem', 'Pengadaan']
+    : ['All', 'WebDev & Automation', 'Data Analysis', 'Data Engineering', 'Data Science & ML', 'Business & System Analysis', 'Procurement'];
 
   const [selectedCategory, setSelectedCategory] = useState<string>(categories[0]);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [showAll, setShowAll] = useState<boolean>(false);
 
-  // Filter projects according to category
+  // Does one project category belong to the selected filter button?
+  // Exact matches on purpose: 'Business & System Analysis' contains "Analys",
+  // so a substring check used to pull business projects into Data Analysis.
+  const matchesFilter = (cat: string, filter: string): boolean => {
+    switch (filter) {
+      case 'WebDev & Automation':
+      case 'WebDev & Otomasi':
+        return cat === 'Web Dev' || cat.includes('Automation');
+      case 'Data Analysis':
+      case 'Analisis Data':
+        return cat === 'Data Analysis' || cat === 'Data Analyst';
+      case 'Data Engineering':
+        return cat === 'Data Engineering';
+      case 'Data Science & ML':
+        return cat === 'Data Science';
+      case 'Business & System Analysis':
+      case 'Analisis Bisnis & Sistem':
+        return cat === 'Business & System Analysis';
+      case 'Procurement':
+      case 'Pengadaan':
+        return cat === 'Procurement';
+      default:
+        return cat === filter;
+    }
+  };
+
+  // A project shows under its main category and under any extraCategories.
   const filteredProjects = (selectedCategory === 'All' || selectedCategory === 'Semua')
     ? projectsData
-    : projectsData.filter((p) => {
-        if (selectedCategory === 'Analisis Data' || selectedCategory === 'Data Analysis') {
-          return p.category.includes('Analys') || p.category.includes('Analisi') || p.category === 'Data Analyst';
-        }
-        if (selectedCategory === 'Data Engineering') {
-          return p.category.includes('Engineering') || p.category.includes('Engineer');
-        }
-        if (selectedCategory === 'Otomasi IT & Infrastruktur' || selectedCategory === 'IT Automation & Infrastructure') {
-          return p.category.includes('Automation') || p.category.includes('Otomasi');
-        }
-        if (selectedCategory === 'Analisis Bisnis & Sistem' || selectedCategory === 'Business & System Analysis') {
-          return p.category.includes('Bisnis') || p.category.includes('Business') || p.category.includes('System');
-        }
-        return p.category === selectedCategory;
-      });
+    : projectsData.filter((p) =>
+        [p.category, ...(p.extraCategories ?? [])].some((cat) => matchesFilter(cat, selectedCategory))
+      );
 
   // Limit displayed projects to 6 unless 'showAll' is active
   const INITIAL_LIMIT = 6;

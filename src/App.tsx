@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { FeaturedMarquee } from './components/FeaturedMarquee';
 import { AboutSection } from './components/AboutSection';
 import { ToolsTechnologiesSection } from './components/ToolsTechnologiesSection';
 import { ProjectsSection } from './components/ProjectsSection';
@@ -89,6 +90,9 @@ export default function App() {
           onViewWork={() => scrollToSection('projects')}
           lang={lang}
         />
+
+        {/* Featured projects strip (auto-scrolling) */}
+        <FeaturedMarquee onSelect={() => scrollToSection('projects')} />
 
         {/* About */}
         <AboutSection

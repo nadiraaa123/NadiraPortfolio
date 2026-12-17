@@ -150,6 +150,7 @@ export const PROJECTS_DATA: Project[] = [
     title: "TalentFlow 360 - HR Recruitment Automation",
     subtitle: "End-to-end recruitment workflow on Microsoft Power Platform",
     category: "Business & System Analysis",
+    extraCategories: ["Automation"],
     tags: ["Power Automate", "Dataverse", "Power Apps", "HRIT"],
     description: "Automated an internship recruitment process from online application to onboarding: intake, HR screening approval, hire-to-onboarding handover, and SLA monitoring, built entirely on free Power Platform tiers.",
     fullStory: "HR teams often track applicants in spreadsheets and email, so applications get lost, approvals stall, and nobody sees which candidates have waited too long. TalentFlow 360 replaces that with one Dataverse data model and five automated flows. A careers web page posts applications to a Power Automate HTTP flow that validates input, blocks duplicate submissions, and creates a Candidate record. Each new candidate is routed to HR through a screening approval; the decision, approver, timestamp, and comments are written back automatically. When a candidate is marked Hired, the system creates an Intern record that triggers the existing onboarding approval and generates six onboarding tasks. A scheduled SLA monitor flags candidates At Risk or Breached per stage and emails HR a digest. HR works from a model-driven HR Command Center app with pipeline views, SLA exceptions, and a recruitment dashboard. Constraints shaped the design: Microsoft Forms and package imports were disabled on the university tenant, so intake moved to a web form and every component was packaged in a Dataverse solution. Dashboard figures shown are illustrative demo data.",
@@ -244,7 +245,7 @@ export const PROJECTS_DATA: Project[] = [
     id: "ProcureLab Procurement Simulation",
     title: "ProcureLab: Procurement Simulation System (PR to PO & Tender Evaluation)",
     subtitle: "Routine purchasing & service tender case studies · simulated data",
-    category: "Business & System Analysis",
+    category: "Procurement",
     tags: ["Procurement", "Excel", "Python", "JavaScript", "Chart.js", "Vendor Evaluation"],
     description: "A procurement portfolio covering two case studies: routine purchasing (PR, approval, 3-vendor RFQ, PO, goods receipt) for a logistics company, and a service tender evaluation for a toll road operator, delivered as an Excel workbook, a web prototype and a presentation deck.",
     fullStory: "Procurement teams work with two very different buying patterns: many small, routine purchases that must be fast and well documented, and large tenders where every award decision has to be justified. ProcureLab simulates both. Case A follows a fictional logistics company buying spare parts, tyres, lubricants, equipment servicing and PPE over 11 months: 136 purchase orders, each with three vendor quotations. Case B is a fictional 12-month toll road maintenance tender with a Bill of Quantities, an owner estimate (HPS) of Rp 14.19 billion and four bidders. The raw purchase order export was deliberately messy (146 rows with inconsistent vendor names, mixed date and price formats, non-standard units, duplicates and blank rows); it was cleaned with Python (pandas) into 136 validated rows, with every fix recorded in a cleaning log and three questionable rows flagged for confirmation instead of deleted. The Excel workbook (12 sheets) uses live formulas such as SUMIFS, COUNTIFS, INDEX/MATCH and SUMPRODUCT for spend analysis, quotation comparison, a weighted vendor scorecard, bid tabulation and technical-price tender scoring. The web prototype (HTML, CSS, JavaScript, Chart.js) lets users create a purchase requisition, approve it, compare three quotations, issue and print a PO, and post a goods receipt; choosing a vendor that is not the lowest bidder is blocked until a justification is entered. All companies, vendors and figures are fictional and labelled as simulated data.",
@@ -470,14 +471,13 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
   "id": "exp-1",
   "role": "Data and Network Planning Intern",
   "company": "PT PLN PERSERO",
-  "period": "August 2026 - Present",
+  "period": "Aug 2026 - Dec 2026",
   "type": "Internship",
   "location": "Indonesia",
-  "description": "Managed infrastructure data, automated operational workflows, and developed interactive monitoring systems to support efficient electrical network planning and data-driven decision-making.",
+  "description": "Managed operational data and built spreadsheet-based monitoring dashboards to support electrical network planning and the analysis of customer complaints and outages.",
   "achievements": [
-    "Developed an interactive transformer load tracking dashboard featuring color-coded status indicators (Green: Low, Yellow: Medium, Red: High) and proportional kWh scaling for real-time capacity monitoring.",
-    "Managed and maintained operational company websites, utilizing Google Apps Script for automation, Cloudflare for domain and security management, and Google Sheets as the core database.",
-    "Integrated internal databases with AP2T (Aplikasi Pelayanan Pelanggan Terpadu) to ensure seamless data synchronization and support efficient PLN operational workflows."
+    "Managed and maintained an operational database of 1,000+ rows in spreadsheets, keeping records accurate and up to date for daily planning work.",
+    "Built a real-time dashboard visualizing 10,000+ rows of customer complaint and outage data; new records entered into the spreadsheet appear in the dashboard automatically, with no manual refresh."
   ],
   "skills": ["Google Apps Script", "Cloudflare", "Google Sheets", "AP2T", "Tableau", "Data Visualization", "Dashboard Development", "Workflow Automation"]
   },
@@ -595,6 +595,24 @@ export const CERTIFICATES_DATA: CertificateItem[] = [
     summary: "A foundational course designed for beginners to build a career foundation in Artificial Intelligence (AI) and understand its concepts and applications."
   },
   {
+    id: "cert-8",
+    certType: "competition",
+    title: "Finalist – The 21st Management e[X]posed Business Plan Competition",
+    issuer: "MSS FEB Universitas Indonesia",
+    date: "2026",
+    credentialId: "-",
+    skills: ["Business Plan", "Pitching"],
+    badgeColor: "bg-[#c2410c]/10 text-[#c2410c]",
+    certificateImageUrl: "certificates/mx-febui-finalist-2026.jpg",
+    certificatePdfUrl: "pdf/Finalist MX FEB UI 2026 - Nadira Khumaira Putri.pdf",
+    summary: "Finalist of the Business Plan Competition at The 21st Management e[X]posed, organized by the Management Student Society (MSS) of the Faculty of Economics and Business, Universitas Indonesia.",
+    documentation: [
+      { type: "video", src: "images/documentation/mx-febui-video.mp4", caption: "The 21st Management e[X]posed" },
+      { type: "image", src: "images/documentation/mx-febui-1.webp", caption: "Finalists at the 21st Management e[X]posed" },
+      { type: "image", src: "images/documentation/mx-febui-2.webp", caption: "Universitas Indonesia, Depok" }
+    ]
+  },
+  {
     id: "cert-7",
     certType: "competition",
     title: "Finalist – The Great Beyond Business Plan Competition 2026",
@@ -604,7 +622,10 @@ export const CERTIFICATES_DATA: CertificateItem[] = [
     skills: ["Business Plan", "Digital Business", "Pitching"],
     badgeColor: "bg-[#c2410c]/10 text-[#c2410c]",
     certificateImageUrl: "certificates/tgb-finalist-2026.jpg",
-    summary: "Finalist of The Great Beyond Business Plan Competition 2026, recognized for hard work, dedication, and contribution to the competition."
+    summary: "Finalist of The Great Beyond Business Plan Competition 2026, recognized for hard work, dedication, and contribution to the competition.",
+    documentation: [
+      { type: "image", src: "images/documentation/tgb-2026-1.webp", caption: "The Great Beyond 2026" }
+    ]
   },
   {
     id: "cert-6",

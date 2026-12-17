@@ -62,16 +62,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, lan
             </div>
 
             <div className="flex items-center gap-2 pt-1">
-              <a
-                href={SOCIAL_LINKS.email}
-                className="flex-1 py-2.5 bg-[#a73453] hover:bg-[#871a3c] text-white rounded-xl text-xs font-bold transition-colors text-center flex items-center justify-center gap-1.5 shadow-sm"
-              >
-                <span className="material-symbols-outlined text-base">send</span>
-                {isInd ? 'Kirim Email' : 'Send Email'}
-              </a>
               <button
                 onClick={handleCopyEmail}
-                className="px-3.5 py-2.5 bg-white dark:bg-[#20121e] border border-[#f4dced] dark:border-[#42263e] text-[#251723] dark:text-[#fce8f3] hover:bg-[#fff7f9] dark:hover:bg-[#281827] rounded-xl text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer"
+                className="flex-1 justify-center px-3.5 py-2.5 bg-white dark:bg-[#20121e] border border-[#f4dced] dark:border-[#42263e] text-[#251723] dark:text-[#fce8f3] hover:bg-[#fff7f9] dark:hover:bg-[#281827] rounded-xl text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer"
                 title="Copy Email Address"
               >
                 <span className="material-symbols-outlined text-base">

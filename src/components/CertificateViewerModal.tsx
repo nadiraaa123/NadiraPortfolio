@@ -139,6 +139,47 @@ export const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
             </div>
           </div>
 
+          {/* Documentation: photos & videos (only when the certificate has any) */}
+          {certificate.documentation && certificate.documentation.length > 0 && (
+            <div>
+              <h4 className="text-xs font-bold text-[#a73453] dark:text-[#ef6b8a] uppercase tracking-widest mb-3">
+                {lang === 'id' ? 'Dokumentasi' : 'Documentation'}
+              </h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {certificate.documentation.map((item, idx) => (
+                  <figure
+                    key={idx}
+                    className="rounded-2xl overflow-hidden border border-[#f4dced] dark:border-[#42263e] bg-[#fff7f9] dark:bg-[#281827]"
+                  >
+                    {item.type === 'video' ? (
+                      <video
+                        src={item.src}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-64 object-contain bg-black"
+                      />
+                    ) : (
+                      <a href={item.src} target="_blank" rel="noopener noreferrer">
+                        <img
+                          src={item.src}
+                          alt={item.caption || certificate.title}
+                          loading="lazy"
+                          className="w-full h-64 object-cover hover:opacity-90 transition-opacity"
+                        />
+                      </a>
+                    )}
+                    {item.caption && (
+                      <figcaption className="px-3 py-2 text-[11px] text-[#564145] dark:text-[#ddbfc3]">
+                        {item.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                ))}
+              </div>
+            </div>
+          )}
+
         </div>
 
         {/* Modal Footer */}

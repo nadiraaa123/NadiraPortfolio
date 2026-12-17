@@ -11,6 +11,7 @@ export interface Project {
   title: string;
   subtitle: string;
   category: 'Data Analysis' | 'Data Science' | 'Data Engineering'| 'Web Dev' | 'UI/UX Design' | 'Business & System Analysis' | string;
+  extraCategories?: string[]; // also list the project under these filter categories
   tags: string[];
   description: string;
   fullStory?: string;
@@ -70,6 +71,8 @@ export interface CertificateItem {
   summary?: string;
   // NEW (optional): certificate tab. Missing = 'training' (Training & Competency)
   certType?: 'training' | 'competition';
+  // NEW (optional): photos/videos shown under "Skills & Topics Covered"
+  documentation?: { type: 'image' | 'video'; src: string; caption?: string }[];
 }
 
 export interface OrganizationItem {

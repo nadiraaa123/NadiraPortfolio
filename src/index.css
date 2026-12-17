@@ -88,3 +88,19 @@ h1, h2, h3, h4, .font-serif-heading {
 ::-webkit-scrollbar-thumb:hover {
   background: #a73453;
 }
+
+/* Featured projects marquee: slides right-to-left forever, pauses on hover */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee-left 60s linear infinite;
+}
+.marquee-track:hover,
+.marquee-track:focus-within {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
