@@ -1,14 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { PROJECTS_DATA } from '../data/portfolioData';
-
-interface FeaturedMarqueeProps {
-  onSelect: () => void; // clicking a card jumps to the Projects section
-}
+import { Project } from '../types';
+import { CaseStudyModal } from './CaseStudyModal';
 
 // A strip of featured projects that slides right-to-left in a loop.
+// Clicking a card opens that project's case study directly.
 // The list is rendered twice so the animation (translateX 0 -> -50%) wraps seamlessly;
 // each card uses a right margin (not flex gap) so both halves are exactly the same width.
-export const FeaturedMarquee: React.FC<FeaturedMarqueeProps> = ({ onSelect }) => {
+export const FeaturedMarquee: React.FC = () => {
+  const [activeProject, setActiveProject] = useState<Project | null>(null);
   const featured = PROJECTS_DATA.filter((p) => p.featured);
   if (featured.length === 0) return null;
 
@@ -19,7 +19,11 @@ export const FeaturedMarquee: React.FC<FeaturedMarqueeProps> = ({ onSelect }) =>
           <button
             key={`${project.id}-${idx}`}
             type="button"
-            onClick={onSelect}
+            onClick={(e) => {
+              // Drop focus so the strip does not stay paused (it pauses on focus) after the modal closes.
+              e.currentTarget.blur();
+              setActiveProject(project);
+            }}
             aria-hidden={idx >= featured.length}
             tabIndex={idx >= featured.length ? -1 : 0}
             className="w-64 mr-5 shrink-0 text-left rounded-2xl overflow-hidden bg-white dark:bg-[#20121e] border border-[#f4dced] dark:border-[#42263e] shadow-sm hover:shadow-md transition-shadow cursor-pointer"
@@ -41,6 +45,10 @@ export const FeaturedMarquee: React.FC<FeaturedMarqueeProps> = ({ onSelect }) =>
           </button>
         ))}
       </div>
+
+      {activeProject && (
+        <CaseStudyModal project={activeProject} onClose={() => setActiveProject(null)} />
+      )}
     </section>
   );
 };

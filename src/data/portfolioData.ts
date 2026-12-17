@@ -59,7 +59,7 @@ export const SKILL_CATEGORIES: TechSkillCategory[] = [
     title: "IT Automation & Infrastructure",
     icon: "dns",
     accentColor: "#003724",
-    skills: ["Linux (Ubuntu)", "Bash", "SSH", "Docker", "Docker Compose", "Kubernetes (kind)", "GitHub Actions", "Git"]
+    skills: ["Linux (Ubuntu)", "Bash", "SSH", "Docker", "Docker Compose", "Kubernetes (kind)", "GitHub Actions", "Git", "Azure (basic)"]
   }
 ];
 
@@ -75,7 +75,7 @@ export const PROJECTS_DATA: Project[] = [
     category: "IT Automation & Infrastructure",
     tags: ["Linux", "Bash", "Python", "Docker", "Kubernetes", "GitHub Actions"],
     description: "A read-only toolkit that runs health checks and security audits on multiple Linux servers over SSH and produces PASS/WARN/FAIL findings as JSON and HTML reports.",
-    fullStory: "Checking servers by hand (disk, memory, open ports, SSH settings, user accounts) is repetitive and easy to skip, and the results are rarely recorded in a form an auditor can review. This toolkit automates those routine checks. Bash scripts run 20 read-only checks per server across three categories: system health (uptime, load, memory, disk, inodes, failed services, pending security updates), network diagnostics (IP configuration, listening ports against an allowlist, DNS, gateway reachability) and security audit (SSH root login and password authentication, UID 0 accounts, empty passwords, sudo group members, permissions of /etc/passwd and /etc/shadow, world-writable files), with security checks referencing CIS Ubuntu benchmark controls. A Python runner (paramiko) connects to every host in an inventory in parallel, streams the scripts over SSH without leaving files on the target, and runs them under a sudo rule restricted to a single command. Results are collected as JSON Lines and rendered into JSON and HTML reports with recommendations; a FAIL means a misconfiguration was found, while an ERROR means the host could not be checked. The lab runs on Docker Compose with three Ubuntu servers, two of them deliberately misconfigured, plus one unreachable host to test error handling. The same image runs as an hourly Kubernetes CronJob on a local kind cluster with a non-root, read-only container. GitHub Actions runs ShellCheck, Ruff and pytest on every push. All servers are local lab containers; no cloud resources are used.",
+    fullStory: "Checking servers by hand (disk, memory, open ports, SSH settings, user accounts) is repetitive and easy to skip, and the results are rarely recorded in a form an auditor can review. This toolkit automates those routine checks. Bash scripts run 20 read-only checks per server across three categories: system health (uptime, load, memory, disk, inodes, failed services, pending security updates), network diagnostics (IP configuration, listening ports against an allowlist, DNS, gateway reachability) and security audit (SSH root login and password authentication, UID 0 accounts, empty passwords, sudo group members, permissions of /etc/passwd and /etc/shadow, world-writable files), with security checks referencing CIS Ubuntu benchmark controls. A Python runner (paramiko) connects to every host in an inventory in parallel, streams the scripts over SSH without leaving files on the target, and runs them under a sudo rule restricted to a single command. Results are collected as JSON Lines and rendered into JSON and HTML reports with recommendations; a FAIL means a misconfiguration was found, while an ERROR means the host could not be checked. The lab runs on Docker Compose with three Ubuntu servers, two of them deliberately misconfigured, plus one unreachable host to test error handling. The same image runs as an hourly Kubernetes CronJob on a local kind cluster with a non-root, read-only container. GitHub Actions runs ShellCheck, Ruff and pytest on every push. A cloud run on an Azure VM was also prepared (SSH key-only login, a network security group allowing SSH from a single IP, no public inbound ports), but the student subscription's region policy rejected the deployment in every region tried, so all audited servers are local lab containers.",
     image: "projects/infraops-report.png",
     metrics: [
       { label: "Checks per server", value: "20" },
@@ -87,9 +87,10 @@ export const PROJECTS_DATA: Project[] = [
       "Reliable SSH settings check: uses sshd -T to read the effective configuration instead of grepping config files, which Include files can override.",
       "Clear error handling: separates FAIL (misconfiguration found) from ERROR (host unreachable or timed out), so a broken check is never reported as a pass.",
       "Same tool, three ways to run: local Python, a Docker Compose service, and a Kubernetes CronJob with a non-root, read-only filesystem.",
-      "CI quality gate: ShellCheck, Ruff and pytest run on every push through GitHub Actions."
+      "CI quality gate: ShellCheck, Ruff and pytest run on every push through GitHub Actions.",
+      "Cloud attempt (Azure): designed a locked-down VM setup and diagnosed a RequestDisallowedByAzure region-policy rejection; documented as a limitation rather than claimed as deployed."
     ],
-    toolsUsed: ["Linux (Ubuntu 24.04)", "Bash", "Python", "Paramiko", "Jinja2", "Docker", "Docker Compose", "Kubernetes (kind)", "GitHub Actions", "pytest", "ShellCheck", "Ruff"],
+    toolsUsed: ["Linux (Ubuntu 24.04)", "Bash", "Python", "Paramiko", "Jinja2", "Docker", "Docker Compose", "Kubernetes (kind)", "GitHub Actions", "pytest", "ShellCheck", "Ruff", "Azure (attempted deployment)"],
     featured: true,
     liveUrl: "https://nadiraaa123.github.io/infraops-audit-toolkit/docs/sample-report.html",
     liveLabel: "Sample Report (Local Lab)",
@@ -149,8 +150,8 @@ export const PROJECTS_DATA: Project[] = [
     id: "HR Recruitment Automation",
     title: "TalentFlow 360 - HR Recruitment Automation",
     subtitle: "End-to-end recruitment workflow on Microsoft Power Platform",
-    category: "Business & System Analysis",
-    extraCategories: ["Automation"],
+    category: "WebDev & Automation",
+    extraCategories: ["Business & System Analysis"],
     tags: ["Power Automate", "Dataverse", "Power Apps", "HRIT"],
     description: "Automated an internship recruitment process from online application to onboarding: intake, HR screening approval, hire-to-onboarding handover, and SLA monitoring, built entirely on free Power Platform tiers.",
     fullStory: "HR teams often track applicants in spreadsheets and email, so applications get lost, approvals stall, and nobody sees which candidates have waited too long. TalentFlow 360 replaces that with one Dataverse data model and five automated flows. A careers web page posts applications to a Power Automate HTTP flow that validates input, blocks duplicate submissions, and creates a Candidate record. Each new candidate is routed to HR through a screening approval; the decision, approver, timestamp, and comments are written back automatically. When a candidate is marked Hired, the system creates an Intern record that triggers the existing onboarding approval and generates six onboarding tasks. A scheduled SLA monitor flags candidates At Risk or Breached per stage and emails HR a digest. HR works from a model-driven HR Command Center app with pipeline views, SLA exceptions, and a recruitment dashboard. Constraints shaped the design: Microsoft Forms and package imports were disabled on the university tenant, so intake moved to a web form and every component was packaged in a Dataverse solution. Dashboard figures shown are illustrative demo data.",
@@ -598,6 +599,19 @@ export const CERTIFICATES_DATA: CertificateItem[] = [
     summary: "A foundational course designed for beginners to build a career foundation in Artificial Intelligence (AI) and understand its concepts and applications."
   },
   {
+    id: "cert-9",
+    certType: "competition",
+    title: "Semifinalist – International Business Solution Competition 2026",
+    issuer: "HIMABIS FISIP Universitas Padjadjaran",
+    date: "Dec 2026",
+    credentialId: "074/A-h/IBSC/HIMABIS FISIP UNPAD/XII/2026",
+    skills: ["Business Case Analysis", "Critical Thinking", "Strategic Thinking", "Teamwork"],
+    badgeColor: "bg-[#c2410c]/10 text-[#c2410c]",
+    certificateImageUrl: "certificates/ibsc-unpad-semifinalist-2026.jpg",
+    certificatePdfUrl: "pdf/Semifinalist IBSC UNPAD 2026 - Nadira Khumaira Putri.pdf",
+    summary: "Semifinalist (top 10) of the International Business Solution Competition 2026 by HIMABIS FISIP Universitas Padjadjaran, with Auto2000 (member of Astra) as the case collaborator. Our team analyzed Auto2000's business case through critical thinking and teamwork to develop a business solution."
+  },
+  {
     id: "cert-8",
     certType: "competition",
     title: "Finalist – The 21st Management e[X]posed Business Plan Competition",
@@ -649,6 +663,24 @@ export function getCertificatesData(_lang?: Language): CertificateItem[] {
 }
 
 export const ORGANIZATIONS_DATA: OrganizationItem[] = [
+  {
+    id: "org-7",
+    role: "Competition Participant (3 Competitions)",
+    organization: "Universitas Indonesia & Universitas Padjadjaran",
+    type: "Competition & Industry Exposure",
+    period: "2026",
+    description: "Competed in three business competitions in the same season: The 21st Management e[X]posed Business Plan Competition (FEB UI), The Great Beyond Business Plan Competition (Unpad), and the International Business Solution Competition (FISIP Unpad).",
+    keyContributions: [
+      "Universitas Indonesia (Management e[X]posed): joined a company visit to Indosat Ooredoo Hutchison, attended the FEB UI talkshow, and pitched in an exciting final pitch-deck round that broadened my business knowledge.",
+      "Universitas Padjadjaran (The Great Beyond): attended a talkshow before the final pitch-deck round, then pitched as a finalist.",
+      "International Business Solution Competition (FISIP Unpad, case by Auto2000): advanced to the semifinal stage as one of the top 10 teams."
+    ],
+    images: [
+      "images/documentation/mx-febui-1.webp",
+      "images/documentation/mx-febui-2.webp",
+      "images/documentation/tgb-2026-1.webp"
+    ]
+  },
   {
     id: "org-1",
     role: "Active Community Contributor",
