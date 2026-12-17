@@ -622,6 +622,54 @@ export const CERTIFICATES_DATA: CertificateItem[] = [
     summary: "A foundational course designed for beginners to build a career foundation in Artificial Intelligence (AI) and understand its concepts and applications."
   },
   {
+    id: "cert-8",
+    certType: "competition",
+    title: "Finalist – The 21st Management e[X]posed Business Plan Competition",
+    issuer: "MSS FEB Universitas Indonesia",
+    date: "2026",
+    credentialId: "-",
+    skills: ["Financial Modeling", "Business Analysis", "Product Management (MVP)", "Market Sizing & Competitive Analysis", "ESG & GHG Protocol (Scope 3)", "React (Web Dashboard)", "Survey Design & Analysis", "Team Leadership"],
+    badgeColor: "bg-[#c2410c]/10 text-[#c2410c]",
+    certificateImageUrl: "certificates/mx-febui-finalist-2026.jpg",
+    certificatePdfUrl: "pdf/Finalist MX FEB UI 2026 - Nadira Khumaira Putri.pdf",
+    summary: "Finalist of the Business Plan Competition at The 21st Management e[X]posed 2026, organized by the Management Student Society (MSS) of FEB Universitas Indonesia. As Team Lead (CEO & CTO) of a 2-person team (Oct–Dec 2026), I built Trace2Green, a B2B SaaS concept that scores suppliers on their emissions.",
+    highlights: [
+      "Led a 2-person team to the final round with Trace2Green, which helps companies collect Scope 3 supplier emissions data from MSMEs ahead of Indonesia's PSPK 1 & 2 sustainability disclosure standards (effective January 2027).",
+      "Designed the MVP (Google Forms, Sheets, React) covering supplier onboarding, a 10-question industry questionnaire, evidence upload and an automated scoring engine, and built a React web dashboard for buyer-side supplier monitoring.",
+      "Developed a green/yellow/red supplier scoring method based on activity-based emissions calculation (GHG Protocol), weighted on data completeness (30%), evidence match (30%) and emission intensity versus industry peers (40%).",
+      "Designed a four-layer data verification framework (self-report, photo evidence, 10% sample audit, third-party review) with consent-based data sharing aligned with Indonesia's Personal Data Protection Law (UU 27/2022).",
+      "Validated with MSMEs and turned the findings into product decisions: free for suppliers (73% expect buyers to pay), a monthly fill time under 10 minutes (64% preference), and both WhatsApp and web form channels.",
+      "Built a 5-year financial model (P&L, cash flow, break-even, sensitivity) projecting revenue from Rp195M to Rp3.17B, with NPV Rp742.9M, IRR 59.3% and a 3.2-year payback; stress-tested 4 scenarios and identified supplier volume as the critical risk driver.",
+      "Sized the market (TAM Rp2.4T / SAM Rp196B / SOM Rp2.5B) from BPS industry data and benchmarked against EcoVadis, Jejakin, spend-based estimation and ESG consultancies to define a defensible positioning."
+    ],
+    documentation: [
+      { type: "video", src: "images/documentation/mx-febui-video.mp4", caption: "The 21st Management e[X]posed" },
+      { type: "image", src: "images/documentation/mx-febui-1.webp", caption: "Finalists at the 21st Management e[X]posed" },
+      { type: "image", src: "images/documentation/mx-febui-2.webp", caption: "Universitas Indonesia, Depok" }
+    ]
+  },
+  {
+    id: "cert-7",
+    certType: "competition",
+    title: "Finalist – The Great Beyond Business Plan Competition 2026",
+    issuer: "HIMAGI Universitas Padjadjaran",
+    date: "2026",
+    credentialId: "-",
+    skills: ["Market Research", "Pricing Strategy", "Unit Economics", "Business Model Canvas", "Competitor Analysis", "UI/UX Prototyping"],
+    badgeColor: "bg-[#c2410c]/10 text-[#c2410c]",
+    certificateImageUrl: "certificates/tgb-finalist-2026.jpg",
+    summary: "Finalist of The Great Beyond Business Plan Competition 2026 (Universitas Padjadjaran) as Chief Product Officer of Swaraya, an AI-assisted elderly companion platform: a verified companion service with AI-generated visit reports for families.",
+    highlights: [
+      "Reached the final round with a business plan for a verified elderly companion service whose visits are summarized in AI-generated reports for the family.",
+      "Led primary user research (a survey of 52 respondents and in-depth interviews); 72% of the core segment showed interest in subscribing at Rp558K/month.",
+      "Validated pricing with a Van Westendorp analysis and turned the top customer concerns (safety 54%, companion fit 44%) into product features.",
+      "Designed UI/UX prototypes for three interfaces: a family app, a companion app and a coordinator dashboard."
+    ],
+    documentation: [
+      { type: "image", src: "images/documentation/tgb-2026-1.webp", caption: "The Great Beyond 2026" }
+    ]
+  },
+  {
     id: "cert-9",
     certType: "competition",
     title: "Semifinalist – International Business Solution Competition 2026",
@@ -639,39 +687,6 @@ export const CERTIFICATES_DATA: CertificateItem[] = [
       "Solution: a consent-based Vehicle Health Passport (service history, battery health, indicative resale value) with Smart Care reminders, one-tap booking with QRIS payment and QR check-in, a trade-in and next-car planner linked to OLXmobbi, and a tiered Consent & Privacy Center aligned with Indonesia's Personal Data Protection Law (UU PDP No. 27/2022). The Hook Model guided repeat engagement.",
       "Financials: IDR 51.6B investment over 2026–2028 (34% of the IDR 150B cap) in three phases with decision gates, and a three-scenario gross profit model counting only transactions above holdout-group behaviour (Realistic IDR 68.5B and Optimistic IDR 207.1B incremental gross profit over 2027–2030; Optimistic ROI 184%, payback in 2029).",
       "Recommendation: because the Realistic case does not break even by 2030 (ROI −6%), we recommended a gated pilot instead of full funding, backed by a KPI framework, an 8-item risk register and sensitivity analysis."
-    ]
-  },
-  {
-    id: "cert-8",
-    certType: "competition",
-    title: "Finalist – The 21st Management e[X]posed Business Plan Competition",
-    issuer: "MSS FEB Universitas Indonesia",
-    date: "2026",
-    credentialId: "-",
-    skills: ["Business Plan", "Pitching"],
-    badgeColor: "bg-[#c2410c]/10 text-[#c2410c]",
-    certificateImageUrl: "certificates/mx-febui-finalist-2026.jpg",
-    certificatePdfUrl: "pdf/Finalist MX FEB UI 2026 - Nadira Khumaira Putri.pdf",
-    summary: "Finalist of the Business Plan Competition at The 21st Management e[X]posed, organized by the Management Student Society (MSS) of the Faculty of Economics and Business, Universitas Indonesia.",
-    documentation: [
-      { type: "video", src: "images/documentation/mx-febui-video.mp4", caption: "The 21st Management e[X]posed" },
-      { type: "image", src: "images/documentation/mx-febui-1.webp", caption: "Finalists at the 21st Management e[X]posed" },
-      { type: "image", src: "images/documentation/mx-febui-2.webp", caption: "Universitas Indonesia, Depok" }
-    ]
-  },
-  {
-    id: "cert-7",
-    certType: "competition",
-    title: "Finalist – The Great Beyond Business Plan Competition 2026",
-    issuer: "HIMAGI Universitas Padjadjaran",
-    date: "2026",
-    credentialId: "-",
-    skills: ["Business Plan", "Digital Business", "Pitching"],
-    badgeColor: "bg-[#c2410c]/10 text-[#c2410c]",
-    certificateImageUrl: "certificates/tgb-finalist-2026.jpg",
-    summary: "Finalist of The Great Beyond Business Plan Competition 2026, recognized for hard work, dedication, and contribution to the competition.",
-    documentation: [
-      { type: "image", src: "images/documentation/tgb-2026-1.webp", caption: "The Great Beyond 2026" }
     ]
   },
   {
