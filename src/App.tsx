@@ -92,7 +92,7 @@ export default function App() {
         />
 
         {/* Featured projects strip (auto-scrolling) */}
-        <FeaturedMarquee />
+        <FeaturedMarquee lang={lang} onViewAll={() => scrollToSection('projects')} />
 
         {/* About */}
         <AboutSection

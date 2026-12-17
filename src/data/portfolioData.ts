@@ -192,7 +192,7 @@ export const PROJECTS_DATA: Project[] = [
       "Honest financials: only uplift above a holdout group counted as gross profit; because the Realistic case does not break even by 2030, the recommendation was a gated pilot with a KPI framework, risk register and sensitivity analysis."
     ],
     toolsUsed: ["Impact × Urgency Matrix", "Survey Research", "Hook Model", "Scenario Financial Model", "Sensitivity Analysis", "Risk Register", "KPI Framework"],
-    featured: true
+    featured: false
   },
   {
     id: "Sales Performance Analysis using Tableau",

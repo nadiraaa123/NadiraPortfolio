@@ -2,12 +2,18 @@ import React, { useState } from 'react';
 import { PROJECTS_DATA } from '../data/portfolioData';
 import { Project } from '../types';
 import { CaseStudyModal } from './CaseStudyModal';
+import { Language } from '../data/translations';
+
+interface FeaturedMarqueeProps {
+  lang: Language;
+  onViewAll: () => void; // "View all" button jumps to the Projects section
+}
 
 // A strip of featured projects that slides right-to-left in a loop.
 // Clicking a card opens that project's case study directly.
 // The list is rendered twice so the animation (translateX 0 -> -50%) wraps seamlessly;
 // each card uses a right margin (not flex gap) so both halves are exactly the same width.
-export const FeaturedMarquee: React.FC = () => {
+export const FeaturedMarquee: React.FC<FeaturedMarqueeProps> = ({ lang, onViewAll }) => {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const featured = PROJECTS_DATA.filter((p) => p.featured);
   if (featured.length === 0) return null;
@@ -44,6 +50,17 @@ export const FeaturedMarquee: React.FC = () => {
             </div>
           </button>
         ))}
+      </div>
+
+      <div className="flex justify-center mt-6 px-6">
+        <button
+          type="button"
+          onClick={onViewAll}
+          className="px-6 py-2.5 rounded-full border-2 border-[#ef6b8a]/40 text-[#a73453] dark:text-[#ef6b8a] text-sm font-bold flex items-center gap-1.5 hover:bg-[#a73453] hover:text-white hover:border-[#a73453] transition-colors cursor-pointer"
+        >
+          {lang === 'id' ? 'Lihat selengkapnya' : 'View all projects'}
+          <span className="material-symbols-outlined text-base">arrow_downward</span>
+        </button>
       </div>
 
       {activeProject && (
