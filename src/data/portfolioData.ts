@@ -172,6 +172,29 @@ export const PROJECTS_DATA: Project[] = [
     featured: true,
   },
   {
+    id: "Digiroom Garage IBSC 2026",
+    title: "Digiroom Garage: Business Solution for Auto2000 (IBSC 2026 Semifinalist)",
+    subtitle: "International Business Solution Competition 2026 · Universitas Padjadjaran · top 10 semifinalist",
+    category: "Business & System Analysis",
+    tags: ["Business Case", "Root Cause Analysis", "Survey Research", "Financial Modeling", "Product Strategy"],
+    description: "A business solution for Auto2000's case: Digiroom had 500K+ downloads but only ~4% monthly active users. Our team proposed Digiroom Garage, a consent-based ownership module, backed by root-cause ranking, a car-owner survey and a three-scenario financial model.",
+    fullStory: "Auto2000's Digiroom app had 500K+ downloads but only ~21K monthly active users (~4%), averaging 1.6 sessions a month, and just 16% of service bookings came through the app versus 38% via WhatsApp. At the same time, EVs reached 21.8% of Indonesia's 2025 car sales; because battery electric cars need less routine servicing, after-sales is at risk, and it is 13% of Auto2000's revenue but 46.7% of its gross profit. We ranked three root causes with an impact × urgency matrix: an ownership engagement gap (25/25), meaning there is little reason to open the app between workshop visits, a channel adoption gap (20/25) and a customer data utilization gap (12/25). An exploratory survey of 20 car owners found that 17 of 20 had never heard of Digiroom, 19 of 20 rated battery health information as important (mean 4.85/5), and 19 of 20 would likely book a service after an in-app alert. Our proposal, Digiroom Garage, is a consent-based ownership module built around a Vehicle Health Passport (service history, battery health, indicative resale value) with five features: Smart Care reminders, one-tap booking with QRIS payment and QR check-in, a trade-in and next-car planner linked to OLXmobbi, and a tiered Consent & Privacy Center aligned with Indonesia's Personal Data Protection Law (UU PDP No. 27/2022). The Hook Model guided repeat engagement, and only transactions above holdout-group behaviour were counted as gross profit. The plan invests IDR 51.6B over 2026–2028 (34% of the IDR 150B cap) in three phases with decision gates. A three-scenario gross profit model gives IDR 68.5B (Realistic) to IDR 207.1B (Optimistic, ROI 184%, payback in 2029) in incremental gross profit over 2027–2030. Because the Realistic case does not break even by 2030 (ROI −6%), we recommended a gated pilot rather than full funding, with a KPI framework, an 8-item risk register and sensitivity analysis. Survey results come from a small exploratory sample (n = 20) and are directional, not statistically representative.",
+    image: "certificates/ibsc-unpad-semifinalist-2026.jpg",
+    metrics: [
+      { label: "Digiroom monthly active users", value: "~4%", change: "of 500K+ downloads" },
+      { label: "Investment proposed", value: "IDR 51.6B", change: "34% of the IDR 150B cap" },
+      { label: "Realistic ROI by 2030", value: "−6%", change: "so a gated pilot was recommended" }
+    ],
+    keyInsights: [
+      "Root cause first: an impact × urgency matrix ranked the ownership engagement gap (25/25) above channel adoption (20/25) and data utilization (12/25).",
+      "Customer evidence: in a 20-owner exploratory survey, 17 had never heard of Digiroom and 19 rated battery health information as important (mean 4.85/5).",
+      "Product design: a Vehicle Health Passport with Smart Care reminders, one-tap booking (QRIS, QR check-in), an OLXmobbi-linked trade-in planner and a UU PDP-aligned consent center.",
+      "Honest financials: only uplift above a holdout group counted as gross profit; because the Realistic case does not break even by 2030, the recommendation was a gated pilot with a KPI framework, risk register and sensitivity analysis."
+    ],
+    toolsUsed: ["Impact × Urgency Matrix", "Survey Research", "Hook Model", "Scenario Financial Model", "Sensitivity Analysis", "Risk Register", "KPI Framework"],
+    featured: true
+  },
+  {
     id: "Sales Performance Analysis using Tableau",
     title: "Sales Performance Analysis using Tableau",
     subtitle: "Interactive Sales, Profit & Quantity Analysis in Tableau",
