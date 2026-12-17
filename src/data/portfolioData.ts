@@ -474,8 +474,11 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
   "period": "Aug 2026 - Dec 2026",
   "type": "Internship",
   "location": "Indonesia",
-  "description": "Managed operational data and built spreadsheet-based monitoring dashboards to support electrical network planning and the analysis of customer complaints and outages.",
+  "description": "Managed infrastructure data, automated operational workflows, and developed interactive monitoring systems to support efficient electrical network planning and data-driven decision-making.",
   "achievements": [
+    "Developed an interactive transformer load tracking dashboard featuring color-coded status indicators (Green: Low, Yellow: Medium, Red: High) and proportional kWh scaling for real-time capacity monitoring.",
+    "Managed and maintained operational company websites, utilizing Google Apps Script for automation, Cloudflare for domain and security management, and Google Sheets as the core database.",
+    "Integrated internal databases with AP2T (Aplikasi Pelayanan Pelanggan Terpadu) to ensure seamless data synchronization and support efficient PLN operational workflows.",
     "Managed and maintained an operational database of 1,000+ rows in spreadsheets, keeping records accurate and up to date for daily planning work.",
     "Built a real-time dashboard visualizing 10,000+ rows of customer complaint and outage data; new records entered into the spreadsheet appear in the dashboard automatically, with no manual refresh."
   ],
