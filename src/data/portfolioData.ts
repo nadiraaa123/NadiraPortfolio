@@ -382,8 +382,8 @@ export const PROJECTS_DATA: Project[] = [
     subtitle: "Management and Organizational Behaviour Final Exam",
     category: "Business & System Analysis",
     tags: ["Management", "Organizational Behavior"],
-    description: "This document is an online movie ticket booking system case study completed as an assignment for the Information Systems Analysis and Design course at the Faculty of Computer Science, President University",
-    fullStory: "This document outlines an online movie ticket booking system case study prepared as a group assignment for the Information Systems Analysis and Design course at the Faculty of Computer Science, President University, under the guidance of Prof. Dr. Ir. Wiranto Herry Utomo, M.Kom by team members Nadira Khumaira Putri, Nor Umayah, Rachma Nur, and Shonia Maudina in 2026. The documentation thoroughly details the system through comprehensive diagrams and structural designs including use case, activity, class, and sequence diagrams alongside software architecture, database design schemas, component and deployment views, and user interface mockups. ",
+    description: "An individual case study of Apotek K-24, one of Indonesia's largest pharmacy chains, examining how its management principles and organizational behavior affect employee productivity and customer satisfaction. Final exam paper for the Management and Organizational Behaviour course at President University.",
+    fullStory: "Apotek K-24 operates in a highly competitive retail pharmacy market and has grown quickly, which brings organizational challenges: keeping service consistent across branches with different local conditions and staff backgrounds, managing staff stress and workload during peak hours and promotions, and keeping up with digital marketing. This individual paper, written for the Management and Organizational Behaviour course taught by Hadi Suprayitno, S.Kom., M.M. at the Faculty of Computing, President University (2024), uses a qualitative approach to examine how K-24 applies management principles (strategic planning, organizational structure, leadership and innovation) and how its organizational culture, employee motivation and team dynamics shape productivity and satisfaction. It also reviews the social media metrics used to evaluate K-24's digital marketing.",
     image: "images/apotek.png",
     keyInsights: [
       "Strategic Management Principles: Examines core operational and managerial practices applied by Apotek K-24, including staff involvement, consumer focus, leadership, and evidence-based decision-making to boost productivity and customer satisfaction.",
@@ -392,7 +392,7 @@ export const PROJECTS_DATA: Project[] = [
     ],
     toolsUsed: ["Qualitative Research", "Social Media Analytics"],
     featured: false,
-    liveUrl: "pdf/MOB Final Exam – Nadira Khumaira Putri.pdf"
+    liveUrl: "pdf/MOB Final Exam – Nadira Khumaira Putri .pdf"
   },
   {
     id: "Janji Jiwa Business Process Analysis",
