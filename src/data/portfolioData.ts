@@ -605,11 +605,18 @@ export const CERTIFICATES_DATA: CertificateItem[] = [
     issuer: "HIMABIS FISIP Universitas Padjadjaran",
     date: "Dec 2026",
     credentialId: "074/A-h/IBSC/HIMABIS FISIP UNPAD/XII/2026",
-    skills: ["Business Case Analysis", "Critical Thinking", "Strategic Thinking", "Teamwork"],
+    skills: ["Business Case Analysis", "Root Cause Analysis", "Survey Research", "Financial Modeling", "Scenario Analysis", "Product Strategy", "Critical Thinking", "Teamwork"],
     badgeColor: "bg-[#c2410c]/10 text-[#c2410c]",
     certificateImageUrl: "certificates/ibsc-unpad-semifinalist-2026.jpg",
     certificatePdfUrl: "pdf/Semifinalist IBSC UNPAD 2026 - Nadira Khumaira Putri.pdf",
-    summary: "Semifinalist (top 10) of the International Business Solution Competition 2026 by HIMABIS FISIP Universitas Padjadjaran, with Auto2000 (member of Astra) as the case collaborator. Our team analyzed Auto2000's business case through critical thinking and teamwork to develop a business solution."
+    summary: "Semifinalist (top 10) of the International Business Solution Competition 2026 by HIMABIS FISIP Universitas Padjadjaran. Working on a case from Auto2000 (member of Astra), our team proposed Digiroom Garage, a module to turn Auto2000's Digiroom app into a reason for car owners to come back between workshop visits.",
+    highlights: [
+      "Problem: Digiroom had 500K+ downloads but only ~21K monthly active users (~4%), and just 16% of service bookings came through the app versus 38% via WhatsApp. EVs reached 21.8% of Indonesia's 2025 car sales and need less routine servicing, putting after-sales at risk: 13% of Auto2000's revenue but 46.7% of its gross profit.",
+      "Analysis: ranked three root causes with an impact × urgency matrix (ownership engagement gap 25/25, channel adoption gap 20/25, customer data utilization gap 12/25) and ran an exploratory survey of 20 car owners: 17 of 20 had never heard of Digiroom, 19 of 20 rated battery health information as important (mean 4.85/5), and 19 of 20 would likely book a service after an in-app alert.",
+      "Solution: a consent-based Vehicle Health Passport (service history, battery health, indicative resale value) with Smart Care reminders, one-tap booking with QRIS payment and QR check-in, a trade-in and next-car planner linked to OLXmobbi, and a tiered Consent & Privacy Center aligned with Indonesia's Personal Data Protection Law (UU PDP No. 27/2022). The Hook Model guided repeat engagement.",
+      "Financials: IDR 51.6B investment over 2026–2028 (34% of the IDR 150B cap) in three phases with decision gates, and a three-scenario gross profit model counting only transactions above holdout-group behaviour (Realistic IDR 68.5B and Optimistic IDR 207.1B incremental gross profit over 2027–2030; Optimistic ROI 184%, payback in 2029).",
+      "Recommendation: because the Realistic case does not break even by 2030 (ROI −6%), we recommended a gated pilot instead of full funding, backed by a KPI framework, an 8-item risk register and sensitivity analysis."
+    ]
   },
   {
     id: "cert-8",
@@ -673,7 +680,7 @@ export const ORGANIZATIONS_DATA: OrganizationItem[] = [
     keyContributions: [
       "Universitas Indonesia (Management e[X]posed): joined a company visit to Indosat Ooredoo Hutchison, attended the FEB UI talkshow, and pitched in an exciting final pitch-deck round that broadened my business knowledge.",
       "Universitas Padjadjaran (The Great Beyond): attended a talkshow before the final pitch-deck round, then pitched as a finalist.",
-      "International Business Solution Competition (FISIP Unpad, case by Auto2000): advanced to the semifinal stage as one of the top 10 teams."
+      "International Business Solution Competition (FISIP Unpad, case by Auto2000): reached the semifinal as one of the top 10 teams with Digiroom Garage, a proposal backed by a root-cause ranking, a 20-respondent survey and a three-scenario financial model."
     ],
     images: [
       "images/documentation/mx-febui-1.webp",

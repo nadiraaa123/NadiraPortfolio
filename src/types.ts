@@ -73,6 +73,8 @@ export interface CertificateItem {
   certType?: 'training' | 'competition';
   // NEW (optional): photos/videos shown under "Skills & Topics Covered"
   documentation?: { type: 'image' | 'video'; src: string; caption?: string }[];
+  // NEW (optional): bullet points shown under the summary (e.g. a competition case breakdown)
+  highlights?: string[];
 }
 
 export interface OrganizationItem {

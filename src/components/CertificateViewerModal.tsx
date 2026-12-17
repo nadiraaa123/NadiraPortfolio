@@ -122,6 +122,23 @@ export const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
 
           </div>
 
+          {/* Key highlights (only when the certificate has any) */}
+          {certificate.highlights && certificate.highlights.length > 0 && (
+            <div>
+              <h4 className="text-xs font-bold text-[#a73453] dark:text-[#ef6b8a] uppercase tracking-widest mb-3">
+                {lang === 'id' ? 'Sorotan' : 'Key Highlights'}
+              </h4>
+              <ul className="space-y-2">
+                {certificate.highlights.map((point, idx) => (
+                  <li key={idx} className="flex gap-2 text-xs sm:text-sm text-[#564145] dark:text-[#ddbfc3] leading-relaxed">
+                    <span className="material-symbols-outlined text-sm text-[#a73453] dark:text-[#ef6b8a] mt-0.5">check_circle</span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Covered Skills */}
           <div>
             <h4 className="text-xs font-bold text-[#a73453] dark:text-[#ef6b8a] uppercase tracking-widest mb-3">
